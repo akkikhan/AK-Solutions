@@ -1,0 +1,102 @@
+{
+  "id": "avatar-sample-001",
+  "type": "generate",
+  "style": "realistic",
+  "generatedAt": "2024-12-16T11:30:00Z",
+  "creditsUsed": 8,
+  "status": "completed",
+  "configuration": {
+    "gender": "female",
+    "ageRange": "30-35",
+    "ethnicity": "diverse",
+    "hairStyle": "professional-bob",
+    "hairColor": "dark-brown",
+    "eyeColor": "hazel",
+    "skinTone": "medium",
+    "facialFeatures": {
+      "faceShape": "oval",
+      "eyeShape": "almond",
+      "noseType": "straight",
+      "lipShape": "natural"
+    },
+    "expression": "confident-smile",
+    "accessories": ["subtle-earrings", "thin-glasses"],
+    "clothing": {
+      "type": "business-blazer",
+      "color": "navy-blue",
+      "style": "modern-professional"
+    },
+    "background": {
+      "type": "gradient",
+      "colors": ["#1a365d", "#2d3748"],
+      "style": "corporate"
+    },
+    "lighting": {
+      "type": "studio",
+      "direction": "front-left",
+      "intensity": "soft",
+      "warmth": "neutral"
+    }
+  },
+  "customDescription": "A confident professional woman in her early thirties, appearing approachable yet authoritative, suitable for a corporate leadership profile",
+  "output": {
+    "primaryImage": {
+      "url": "https://picsum.photos/seed/avatar-pro-001/512/512",
+      "resolution": "512x512",
+      "format": "png",
+      "fileSize": "245 KB"
+    },
+    "variations": [
+      {
+        "id": "var-001",
+        "description": "Slight smile variation",
+        "url": "https://picsum.photos/seed/avatar-pro-001-v1/512/512"
+      },
+      {
+        "id": "var-002",
+        "description": "Serious expression",
+        "url": "https://picsum.photos/seed/avatar-pro-001-v2/512/512"
+      }
+    ],
+    "sizes": {
+      "thumbnail": {
+        "url": "https://picsum.photos/seed/avatar-pro-001/128/128",
+        "resolution": "128x128"
+      },
+      "profile": {
+        "url": "https://picsum.photos/seed/avatar-pro-001/256/256",
+        "resolution": "256x256"
+      },
+      "highRes": {
+        "url": "https://picsum.photos/seed/avatar-pro-001/1024/1024",
+        "resolution": "1024x1024"
+      }
+    }
+  },
+  "useCases": [
+    "LinkedIn profile picture",
+    "Corporate website team page",
+    "Business card photo",
+    "Conference speaker profile"
+  ],
+  "aiModelUsed": "stable-diffusion-xl-avatar",
+  "generationParameters": {
+    "steps": 50,
+    "cfgScale": 7.5,
+    "seed": 892347,
+    "sampler": "DPM++ 2M Karras"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

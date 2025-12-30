@@ -1,0 +1,38 @@
+{
+  "id": "img-sample-001",
+  "prompt": "A futuristic cyberpunk city at night with neon lights, flying cars, and holographic billboards reflecting off wet streets",
+  "style": "realistic",
+  "aspectRatio": "16:9",
+  "resolution": "1024x576",
+  "model": "stable-diffusion-xl",
+  "generatedAt": "2024-12-16T11:30:00Z",
+  "creditsUsed": 5,
+  "imageUrl": "https://picsum.photos/seed/cyberpunk-city-001/1024/576",
+  "parameters": {
+    "negativePrompt": "blurry, low quality, distorted",
+    "steps": 30,
+    "cfgScale": 7.5,
+    "seed": 42
+  },
+  "metadata": {
+    "width": 1024,
+    "height": 576,
+    "format": "png",
+    "fileSize": "2.3MB"
+  },
+  "status": "completed",
+  "previewUrl": "https://picsum.photos/seed/cyberpunk-city-001/512/288"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

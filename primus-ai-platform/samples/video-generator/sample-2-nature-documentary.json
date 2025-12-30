@@ -1,0 +1,85 @@
+{
+  "id": "video-sample-002",
+  "prompt": "A breathtaking nature documentary scene of the Northern Lights dancing over a frozen Scandinavian landscape with snow-covered pine trees, a pristine lake reflecting the aurora, and gentle snowfall",
+  "style": "documentary",
+  "duration": "30 seconds",
+  "resolution": "4K",
+  "aspectRatio": "21:9",
+  "fps": 24,
+  "model": "runway-gen3",
+  "generatedAt": "2024-12-16T11:35:00Z",
+  "creditsUsed": 45,
+  "status": "completed",
+  "scenes": [
+    {
+      "sceneNumber": 1,
+      "duration": "0:00 - 0:08",
+      "description": "Wide establishing shot of frozen lake with aurora beginning to appear",
+      "cameraMovement": "Static with subtle drift",
+      "lighting": "Twilight with green aurora glow",
+      "effects": ["Aurora animation", "Star twinkle"]
+    },
+    {
+      "sceneNumber": 2,
+      "duration": "0:08 - 0:15",
+      "description": "Timelapse of aurora intensifying, colors shifting from green to purple",
+      "cameraMovement": "Slow tilt upward",
+      "lighting": "Dynamic aurora illumination",
+      "effects": ["Color transitions", "Light rays"]
+    },
+    {
+      "sceneNumber": 3,
+      "duration": "0:15 - 0:22",
+      "description": "Close-up of snow-covered pine trees with aurora reflected in ice crystals",
+      "cameraMovement": "Dolly through trees",
+      "lighting": "Backlit by aurora",
+      "effects": ["Snow particles", "Ice sparkle"]
+    },
+    {
+      "sceneNumber": 4,
+      "duration": "0:22 - 0:30",
+      "description": "Final wide shot showing full aurora display with reflection in lake",
+      "cameraMovement": "Crane up and out",
+      "lighting": "Peak aurora brightness",
+      "effects": ["Full reflection", "Gentle snow"]
+    }
+  ],
+  "audio": {
+    "type": "generated",
+    "style": "ambient-orchestral",
+    "tempo": "slow-ethereal",
+    "soundEffects": ["wind-whisper", "ice-crackle", "distant-wolf"]
+  },
+  "outputFormats": {
+    "mp4": "video-sample-002.mp4",
+    "webm": "video-sample-002.webm",
+    "gif": "video-sample-002-preview.gif"
+  },
+  "thumbnailUrl": "https://picsum.photos/seed/aurora-002/3840/2160",
+  "exportSettings": {
+    "codec": "H.265/HEVC",
+    "bitrate": "35 Mbps",
+    "audioCodec": "AAC",
+    "audioBitrate": "320 kbps",
+    "hdr": true
+  },
+  "metadata": {
+    "generationTime": "4 minutes 32 seconds",
+    "fileSize": "156 MB",
+    "colorSpace": "Rec. 2020",
+    "dynamicRange": "HDR10"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

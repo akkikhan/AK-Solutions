@@ -1,0 +1,78 @@
+{
+  "id": "video-sample-001",
+  "prompt": "A sleek tech product launch video showcasing a new smartphone with dramatic lighting, floating 3D renders rotating, particle effects, and cinematic camera movements",
+  "style": "commercial",
+  "duration": "15 seconds",
+  "resolution": "1080p",
+  "aspectRatio": "16:9",
+  "fps": 30,
+  "model": "runway-gen3",
+  "generatedAt": "2024-12-16T11:30:00Z",
+  "creditsUsed": 25,
+  "status": "completed",
+  "scenes": [
+    {
+      "sceneNumber": 1,
+      "duration": "0:00 - 0:03",
+      "description": "Dark void with subtle particle effects, phone emerges from darkness",
+      "cameraMovement": "Slow zoom in",
+      "lighting": "Dramatic spotlight",
+      "effects": ["Particle dust", "Lens flare"]
+    },
+    {
+      "sceneNumber": 2,
+      "duration": "0:03 - 0:08",
+      "description": "Phone rotates 360 degrees showcasing all angles",
+      "cameraMovement": "Orbit around product",
+      "lighting": "Gradient backdrop",
+      "effects": ["Reflection highlights", "Motion blur"]
+    },
+    {
+      "sceneNumber": 3,
+      "duration": "0:08 - 0:12",
+      "description": "Screen comes alive with UI animations, app icons flying out",
+      "cameraMovement": "Push in to screen",
+      "lighting": "Screen glow illumination",
+      "effects": ["UI animations", "3D icon pop"]
+    },
+    {
+      "sceneNumber": 4,
+      "duration": "0:12 - 0:15",
+      "description": "Final hero shot with product name and tagline",
+      "cameraMovement": "Slow pull back",
+      "lighting": "Full product lighting",
+      "effects": ["Text animation", "Logo reveal"]
+    }
+  ],
+  "audio": {
+    "type": "generated",
+    "style": "cinematic-tech",
+    "tempo": "building-crescendo",
+    "soundEffects": ["whoosh", "digital-glitch", "bass-drop"]
+  },
+  "outputFormats": {
+    "mp4": "video-sample-001.mp4",
+    "webm": "video-sample-001.webm",
+    "gif": "video-sample-001-preview.gif"
+  },
+  "thumbnailUrl": "https://picsum.photos/seed/video-thumb-001/1920/1080",
+  "exportSettings": {
+    "codec": "H.264",
+    "bitrate": "10 Mbps",
+    "audioCodec": "AAC",
+    "audioBitrate": "320 kbps"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

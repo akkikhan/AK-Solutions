@@ -1,0 +1,38 @@
+{
+  "id": "img-sample-002",
+  "prompt": "An enchanted forest with bioluminescent mushrooms, mystical fireflies, ancient trees with glowing runes, and a crystal clear stream",
+  "style": "artistic",
+  "aspectRatio": "1:1",
+  "resolution": "1024x1024",
+  "model": "stable-diffusion-xl",
+  "generatedAt": "2024-12-16T11:32:00Z",
+  "creditsUsed": 5,
+  "imageUrl": "https://picsum.photos/seed/magical-forest-002/1024/1024",
+  "parameters": {
+    "negativePrompt": "modern elements, cars, buildings, people",
+    "steps": 35,
+    "cfgScale": 8.0,
+    "seed": 12345
+  },
+  "metadata": {
+    "width": 1024,
+    "height": 1024,
+    "format": "png",
+    "fileSize": "3.1MB"
+  },
+  "status": "completed",
+  "previewUrl": "https://picsum.photos/seed/magical-forest-002/512/512"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

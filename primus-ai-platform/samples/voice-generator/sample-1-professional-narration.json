@@ -1,0 +1,62 @@
+{
+  "id": "voice-sample-001",
+  "text": "Welcome to Primus Solutions, where innovation meets excellence. Our cutting-edge AI platform empowers businesses to transform their operations, streamline workflows, and unlock unprecedented growth potential. With over fifty specialized AI tools at your fingertips, the future of intelligent automation is here. Join thousands of forward-thinking companies who have already revolutionized their digital strategy. Primus Solutions: Powering tomorrow's success, today.",
+  "voice": {
+    "id": "james-british-male",
+    "name": "James",
+    "gender": "male",
+    "accent": "British",
+    "age": "Adult",
+    "style": "Professional narrator"
+  },
+  "language": "en-GB",
+  "settings": {
+    "speed": 0.95,
+    "pitch": 0,
+    "emphasis": "moderate",
+    "pauseAfterSentences": 0.3,
+    "breathingPauses": true
+  },
+  "emotion": "confident-inspiring",
+  "generatedAt": "2024-12-16T11:30:00Z",
+  "creditsUsed": 3,
+  "status": "completed",
+  "output": {
+    "format": "mp3",
+    "sampleRate": 48000,
+    "bitrate": "320 kbps",
+    "channels": "stereo",
+    "duration": "32.5 seconds",
+    "fileSize": "1.2 MB",
+    "filename": "primus-narration-professional.mp3"
+  },
+  "transcript": {
+    "words": 76,
+    "characters": 498,
+    "sentences": 6,
+    "readingLevel": "Professional"
+  },
+  "waveformData": {
+    "peaks": [0.12, 0.34, 0.67, 0.89, 0.45, 0.78, 0.92, 0.56, 0.71, 0.88],
+    "duration": 32.5
+  },
+  "ssmlUsed": "<speak><prosody rate='95%'><emphasis level='moderate'>Welcome to Primus Solutions...</emphasis></prosody></speak>",
+  "alternativeFormats": {
+    "wav": "primus-narration-professional.wav",
+    "ogg": "primus-narration-professional.ogg",
+    "flac": "primus-narration-professional.flac"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

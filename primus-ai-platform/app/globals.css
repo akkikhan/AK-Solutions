@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+/* Primus Solutions - Unique Design System */
+/* Color Palette: Deep Teal Primary, Coral Accents, Midnight Background */
+
+:root {
+  /* Primary Colors - Deep Teal */
+  --primus-primary: #0d9488;
+  --primus-primary-light: #14b8a6;
+  --primus-primary-dark: #0f766e;
+  --primus-primary-50: #f0fdfa;
+  --primus-primary-100: #ccfbf1;
+  --primus-primary-200: #99f6e4;
+  --primus-primary-300: #5eead4;
+  --primus-primary-400: #2dd4bf;
+  --primus-primary-500: #14b8a6;
+  --primus-primary-600: #0d9488;
+  --primus-primary-700: #0f766e;
+  --primus-primary-800: #115e59;
+  --primus-primary-900: #134e4a;
+
+  /* Accent Colors - Warm Coral */
+  --primus-accent: #f97316;
+  --primus-accent-light: #fb923c;
+  --primus-accent-dark: #ea580c;
+  --primus-accent-50: #fff7ed;
+  --primus-accent-100: #ffedd5;
+  --primus-accent-200: #fed7aa;
+  --primus-accent-300: #fdba74;
+  --primus-accent-400: #fb923c;
+  --primus-accent-500: #f97316;
+  --primus-accent-600: #ea580c;
+  --primus-accent-700: #c2410c;
+
+  /* Neutral Colors */
+  --primus-slate-50: #f8fafc;
+  --primus-slate-100: #f1f5f9;
+  --primus-slate-200: #e2e8f0;
+  --primus-slate-300: #cbd5e1;
+  --primus-slate-400: #94a3b8;
+  --primus-slate-500: #64748b;
+  --primus-slate-600: #475569;
+  --primus-slate-700: #334155;
+  --primus-slate-800: #1e293b;
+  --primus-slate-900: #0f172a;
+  --primus-slate-950: #020617;
+
+  /* Semantic Colors */
+  --primus-success: #10b981;
+  --primus-warning: #f59e0b;
+  --primus-error: #ef4444;
+  --primus-info: #3b82f6;
+
+  /* Light Theme */
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --muted: #64748b;
+  --muted-foreground: #94a3b8;
+}
+
+.dark {
+  --background: #020617;
+  --foreground: #f8fafc;
+  --card-bg: #0f172a;
+  --card-border: #1e293b;
+  --muted: #94a3b8;
+  --muted-foreground: #64748b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primus-primary);
+  --color-primary-light: var(--primus-primary-light);
+  --color-primary-dark: var(--primus-primary-dark);
+  --color-accent: var(--primus-accent);
+  --color-accent-light: var(--primus-accent-light);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Custom Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(13, 148, 136, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(13, 148, 136, 0.6); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Utility Classes */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 3s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Gradient Backgrounds */
+.bg-primus-gradient {
+  background: linear-gradient(135deg, var(--primus-primary-600) 0%, var(--primus-primary-800) 50%, var(--primus-slate-900) 100%);
+}
+
+.bg-primus-gradient-radial {
+  background: radial-gradient(ellipse at top, var(--primus-primary-900) 0%, var(--primus-slate-950) 70%);
+}
+
+.bg-primus-mesh {
+  background-color: var(--primus-slate-950);
+  background-image: 
+    radial-gradient(at 40% 20%, var(--primus-primary-900) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, var(--primus-accent-700) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, var(--primus-primary-800) 0px, transparent 50%),
+    radial-gradient(at 80% 50%, var(--primus-primary-900) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, var(--primus-accent-800) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, var(--primus-primary-900) 0px, transparent 50%);
+}
+
+/* Glass Effect */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Text Gradients */
+.text-gradient-primus {
+  background: linear-gradient(135deg, var(--primus-primary-400) 0%, var(--primus-accent-400) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--primus-slate-800);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primus-primary-700);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primus-primary-600);
+}
+
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* Focus Styles */
+*:focus-visible {
+  outline: 2px solid var(--primus-primary);
+  outline-offset: 2px;
+}
+
+/* Selection Styles */
+::selection {
+  background: var(--primus-primary);
+  color: white;
+}
+
+/* Button Base */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primus-primary) 0%, var(--primus-primary-dark) 100%);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(13, 148, 136, 0.3);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--primus-accent) 0%, var(--primus-accent-dark) 100%);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-accent:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primus-primary);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 2px solid var(--primus-primary);
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background: var(--primus-primary);
+  color: white;
+}
+
+/* Card Hover Effects */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(13, 148, 136, 0.15);
+}
+
+/* Pattern Background */
+.pattern-dots {
+  background-image: radial-gradient(circle, var(--primus-primary-800) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.pattern-grid {
+  background-image: 
+    linear-gradient(rgba(13, 148, 136, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 148, 136, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}

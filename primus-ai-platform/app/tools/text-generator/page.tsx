@@ -1,0 +1,447 @@
+'use client';
+
+import React, { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Send,
+  Sparkles,
+  Copy,
+  Check,
+  RefreshCw,
+  Settings,
+  History,
+  Zap,
+  User,
+  Bot,
+  ChevronDown,
+  Loader2,
+  Plus,
+  Trash2,
+} from 'lucide-react';
+import Button from '@/components/ui/Button';
+import Card from '@/components/ui/Card';
+import Badge from '@/components/ui/Badge';
+import { useAuthStore } from '@/lib/store/auth-store';
+
+interface Message {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  timestamp: Date;
+}
+
+interface Conversation {
+  id: string;
+  title: string;
+  messages: Message[];
+  createdAt: Date;
+}
+
+const mockResponses = [
+  "I'd be happy to help you with that! Let me break this down for you...",
+  "That's a great question! Here's what I think...",
+  "Based on my analysis, here are the key points to consider...",
+  "Let me provide you with a comprehensive answer...",
+  "Excellent question! Allow me to explain...",
+];
+
+const suggestedPrompts = [
+  "Explain quantum computing in simple terms",
+  "Write a professional email to a client",
+  "Generate a marketing tagline for a tech startup",
+  "Create a Python function to sort a list",
+  "Summarize the key points of machine learning",
+];
+
+export default function TextGeneratorPage() {
+  const { user, updateCredits } = useAuthStore();
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [inputValue, setInputValue] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [selectedModel, setSelectedModel] = useState('llama3.2');
+  const [conversations, setConversations] = useState<Conversation[]>([]);
+  const [activeConversation, setActiveConversation] = useState<string | null>(null);
+  const [showHistory, setShowHistory] = useState(false);
+  const [availableModels, setAvailableModels] = useState<string[]>([]);
+  const [ollamaAvailable, setOllamaAvailable] = useState<boolean>(false);
+  const [ollamaError, setOllamaError] = useState<string | null>(null);
+  
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  // Check Ollama availability and load models on mount
+  useEffect(() => {
+    const checkOllama = async () => {
+      try {
+        const response = await fetch('/api/ollama/models');
+        if (response.ok) {
+          const data = await response.json();
+          const models = data.models?.map((m: any) => m.name) || [];
+          setAvailableModels(models);
+          setOllamaAvailable(models.length > 0);
+          if (models.length > 0 && !models.includes(selectedModel)) {
+            // Use first available model or prefer llama3.2/llama3
+            const preferred = models.find((m: string) => m.includes('llama3.2') || m.includes('llama3')) || models[0];
+            setSelectedModel(preferred);
+          }
+        } else {
+          setOllamaAvailable(false);
+          setOllamaError('Ollama is not running. Please start Ollama on localhost:11434');
+        }
+      } catch (error) {
+        setOllamaAvailable(false);
+        setOllamaError('Failed to connect to Ollama. Make sure Ollama is running.');
+      }
+    };
+    checkOllama();
+  }, []);
+
+  const handleSubmit = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (!inputValue.trim() || isLoading) return;
+
+    const userMessage: Message = {
+      id: `msg-${Date.now()}`,
+      role: 'user',
+      content: inputValue.trim(),
+      timestamp: new Date(),
+    };
+
+    setMessages((prev) => [...prev, userMessage]);
+    const currentInput = inputValue.trim();
+    setInputValue('');
+    setIsLoading(true);
+    setOllamaError(null);
+
+    try {
+      // Use real Ollama API
+      const response = await fetch('/api/ollama/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: selectedModel,
+          messages: [
+            ...messages.map(m => ({ role: m.role, content: m.content })),
+            { role: 'user', content: currentInput }
+          ],
+          stream: false,
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to get response from Ollama');
+      }
+
+      const data = await response.json();
+      const assistantContent = data.message?.content || 'No response generated';
+
+      const assistantMessage: Message = {
+        id: `msg-${Date.now() + 1}`,
+        role: 'assistant',
+        content: assistantContent,
+        timestamp: new Date(),
+      };
+
+      setMessages((prev) => [...prev, assistantMessage]);
+      updateCredits(-1);
+    } catch (error: any) {
+      console.error('Error calling Ollama:', error);
+      setOllamaError(error.message || 'Failed to connect to Ollama');
+      
+      // Fallback to mock response if Ollama fails
+      const assistantMessage: Message = {
+        id: `msg-${Date.now() + 1}`,
+        role: 'assistant',
+        content: `⚠️ **Ollama Connection Error**\n\n${error.message}\n\n**Fallback Response:**\n\nI apologize, but I'm unable to connect to the AI model right now. Please ensure Ollama is running on localhost:11434 and try again.\n\nTo start Ollama:\n1. Install Ollama from https://ollama.ai\n2. Run: \`ollama serve\`\n3. Pull a model: \`ollama pull llama3.2\``,
+        timestamp: new Date(),
+      };
+      setMessages((prev) => [...prev, assistantMessage]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleCopy = async (content: string, id: string) => {
+    await navigator.clipboard.writeText(content);
+    setCopiedId(id);
+    setTimeout(() => setCopiedId(null), 2000);
+  };
+
+  const handleNewConversation = () => {
+    if (messages.length > 0) {
+      const newConv: Conversation = {
+        id: `conv-${Date.now()}`,
+        title: messages[0].content.slice(0, 50) + '...',
+        messages: [...messages],
+        createdAt: new Date(),
+      };
+      setConversations((prev) => [newConv, ...prev]);
+    }
+    setMessages([]);
+    setActiveConversation(null);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSubmit();
+    }
+  };
+
+  return (
+    <div className="h-[calc(100vh-8rem)] flex flex-col">
+      {/* Header */}
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-4">
+          <div className="p-3 rounded-xl bg-teal-600/20">
+            <Sparkles className="w-6 h-6 text-teal-400" />
+          </div>
+          <div>
+            <h1 className="text-2xl font-bold text-white">Primus Chat</h1>
+            <p className="text-sm text-slate-400">Advanced AI conversation assistant</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-3">
+          <select
+            value={selectedModel}
+            onChange={(e) => setSelectedModel(e.target.value)}
+            className="px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-teal-500"
+          >
+            {availableModels.length > 0 ? (
+              availableModels.map((model) => (
+                <option key={model} value={model}>
+                  {model}
+                </option>
+              ))
+            ) : (
+              <>
+                <option value="llama3.2">llama3.2 (Not Available)</option>
+                <option value="llama3">llama3 (Not Available)</option>
+              </>
+            )}
+          </select>
+          {!ollamaAvailable && (
+            <Badge variant="warning" size="sm" className="ml-2">
+              Ollama Offline
+            </Badge>
+          )}
+          {ollamaAvailable && (
+            <Badge variant="success" size="sm" className="ml-2">
+              Ollama Online
+            </Badge>
+          )}
+          <Button variant="ghost" size="sm" onClick={() => setShowHistory(!showHistory)}>
+            <History className="w-5 h-5" />
+          </Button>
+          <Button variant="secondary" size="sm" onClick={handleNewConversation}>
+            <Plus className="w-4 h-4 mr-2" />
+            New Chat
+          </Button>
+        </div>
+      </div>
+
+      {/* Main Chat Area */}
+      <div className="flex-1 flex gap-4 min-h-0">
+        {/* History Sidebar */}
+        <AnimatePresence>
+          {showHistory && (
+            <motion.div
+              initial={{ width: 0, opacity: 0 }}
+              animate={{ width: 280, opacity: 1 }}
+              exit={{ width: 0, opacity: 0 }}
+              className="shrink-0 overflow-hidden"
+            >
+              <Card variant="glass" className="h-full overflow-y-auto">
+                <h3 className="text-sm font-semibold text-slate-400 mb-3">Conversation History</h3>
+                {conversations.length === 0 ? (
+                  <p className="text-sm text-slate-500 text-center py-4">No previous conversations</p>
+                ) : (
+                  <div className="space-y-2">
+                    {conversations.map((conv) => (
+                      <div
+                        key={conv.id}
+                        className="p-3 rounded-lg bg-slate-800/50 hover:bg-slate-800 cursor-pointer transition-colors"
+                        onClick={() => {
+                          setMessages(conv.messages);
+                          setActiveConversation(conv.id);
+                        }}
+                      >
+                        <p className="text-sm text-white truncate">{conv.title}</p>
+                        <p className="text-xs text-slate-500">
+                          {conv.messages.length} messages
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </Card>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Chat Area */}
+        <Card variant="glass" padding="none" className="flex-1 flex flex-col min-h-0">
+          {/* Messages */}
+          <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            {messages.length === 0 ? (
+              <div className="h-full flex flex-col items-center justify-center text-center">
+                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-teal-500 to-teal-700 flex items-center justify-center mb-6">
+                  <Sparkles className="w-10 h-10 text-white" />
+                </div>
+                <h2 className="text-2xl font-bold text-white mb-2">How can I help you today?</h2>
+                <p className="text-slate-400 mb-8 max-w-md">
+                  Start a conversation with Primus AI. Ask questions, generate content, get help with coding, and more.
+                </p>
+                <div className="flex flex-wrap justify-center gap-2 max-w-xl">
+                  {suggestedPrompts.map((prompt) => (
+                    <button
+                      key={prompt}
+                      onClick={() => setInputValue(prompt)}
+                      className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm text-slate-300 hover:text-white transition-colors"
+                    >
+                      {prompt}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <>
+                {messages.map((message) => (
+                  <motion.div
+                    key={message.id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className={`flex gap-3 ${message.role === 'user' ? 'justify-end' : ''}`}
+                  >
+                    {message.role === 'assistant' && (
+                      <div className="w-8 h-8 rounded-lg bg-teal-600 flex items-center justify-center shrink-0">
+                        <Bot className="w-5 h-5 text-white" />
+                      </div>
+                    )}
+                    <div
+                      className={`
+                        max-w-[80%] rounded-2xl px-4 py-3
+                        ${message.role === 'user'
+                          ? 'bg-teal-600 text-white'
+                          : 'bg-slate-800 text-slate-100'
+                        }
+                      `}
+                    >
+                      <div className="whitespace-pre-wrap text-sm">{message.content}</div>
+                      {message.role === 'assistant' && (
+                        <div className="flex items-center gap-2 mt-3 pt-2 border-t border-slate-700">
+                          <button
+                            onClick={() => handleCopy(message.content, message.id)}
+                            className="p-1.5 rounded-lg hover:bg-slate-700 text-slate-400 hover:text-white transition-colors"
+                            title="Copy"
+                          >
+                            {copiedId === message.id ? (
+                              <Check className="w-4 h-4 text-teal-400" />
+                            ) : (
+                              <Copy className="w-4 h-4" />
+                            )}
+                          </button>
+                          <button
+                            className="p-1.5 rounded-lg hover:bg-slate-700 text-slate-400 hover:text-white transition-colors"
+                            title="Regenerate"
+                          >
+                            <RefreshCw className="w-4 h-4" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                    {message.role === 'user' && (
+                      <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shrink-0">
+                        <User className="w-5 h-5 text-white" />
+                      </div>
+                    )}
+                  </motion.div>
+                ))}
+                {isLoading && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex gap-3"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-teal-600 flex items-center justify-center shrink-0">
+                      <Bot className="w-5 h-5 text-white" />
+                    </div>
+                    <div className="bg-slate-800 rounded-2xl px-4 py-3">
+                      <div className="flex items-center gap-2">
+                        <Loader2 className="w-4 h-4 text-teal-400 animate-spin" />
+                        <span className="text-sm text-slate-400">Thinking...</span>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+                <div ref={messagesEndRef} />
+              </>
+            )}
+          </div>
+
+          {/* Input Area */}
+          <div className="p-4 border-t border-slate-800">
+            {ollamaError && (
+              <div className="mb-2 p-3 rounded-lg bg-yellow-900/30 border border-yellow-700/50">
+                <p className="text-sm text-yellow-200">{ollamaError}</p>
+              </div>
+            )}
+            <div className="flex items-center gap-2 mb-2">
+              <Badge variant="primary" size="sm">
+                <Zap className="w-3 h-3 mr-1" />
+                1 credit per message
+              </Badge>
+              <span className="text-xs text-slate-500">
+                {user?.credits.toLocaleString()} credits available
+              </span>
+              {ollamaAvailable && (
+                <span className="text-xs text-green-400">
+                  • Using {selectedModel}
+                </span>
+              )}
+            </div>
+            <form onSubmit={handleSubmit} className="flex gap-3">
+              <div className="flex-1 relative">
+                <textarea
+                  ref={inputRef}
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  placeholder="Type your message..."
+                  rows={1}
+                  className="w-full px-4 py-3 pr-12 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-teal-500 resize-none"
+                  style={{ minHeight: '48px', maxHeight: '120px' }}
+                />
+              </div>
+              <Button
+                type="submit"
+                variant="primary"
+                disabled={!inputValue.trim() || isLoading}
+                className="shrink-0"
+              >
+                {isLoading ? (
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                ) : (
+                  <Send className="w-5 h-5" />
+                )}
+              </Button>
+            </form>
+          </div>
+        </Card>
+      </div>
+    </div>
+  );
+}
+

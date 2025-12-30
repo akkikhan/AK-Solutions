@@ -1,0 +1,31 @@
+# Requirements for Local Video Generation Server
+# Stable Video Diffusion (SVD) - Production Ready
+
+# Core dependencies
+diffusers>=0.21.0
+transformers>=4.30.0
+accelerate>=0.20.0
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Image processing
+Pillow>=9.0.0
+imageio>=2.25.0
+imageio-ffmpeg>=0.4.8
+
+# Web server
+flask>=2.3.0
+flask-cors>=4.0.0
+
+# Utilities
+numpy>=1.24.0
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,131 @@
+{
+  "id": "avatar-sample-002",
+  "type": "generate",
+  "style": "cyberpunk",
+  "generatedAt": "2024-12-16T11:35:00Z",
+  "creditsUsed": 8,
+  "status": "completed",
+  "configuration": {
+    "gender": "male",
+    "ageRange": "25-30",
+    "ethnicity": "asian",
+    "hairStyle": "undercut-spiky",
+    "hairColor": "neon-blue",
+    "eyeColor": "cybernetic-red",
+    "skinTone": "light",
+    "facialFeatures": {
+      "faceShape": "angular",
+      "eyeShape": "sharp",
+      "noseType": "defined",
+      "lipShape": "thin",
+      "cyberneticEnhancements": ["glowing-eye-implant", "temple-circuit-tattoo"]
+    },
+    "expression": "intense-focused",
+    "accessories": [
+      "holographic-visor",
+      "neck-tech-collar",
+      "ear-comm-device"
+    ],
+    "clothing": {
+      "type": "tech-jacket",
+      "color": "black-with-neon-accents",
+      "style": "cyberpunk-streetwear",
+      "details": ["led-strips", "armored-shoulders"]
+    },
+    "background": {
+      "type": "cityscape",
+      "setting": "neon-city-night",
+      "elements": ["holographic-ads", "rain", "distant-skyscrapers"],
+      "colors": ["#0f0f1a", "#ff00ff", "#00ffff"]
+    },
+    "lighting": {
+      "type": "neon",
+      "direction": "multi-source",
+      "intensity": "high-contrast",
+      "warmth": "cool",
+      "effects": ["rim-light", "neon-glow", "lens-flare"]
+    }
+  },
+  "customDescription": "A cyberpunk hacker character with neon blue hair, red cybernetic eye implants, and futuristic tech wear, standing in a rain-soaked neon city at night",
+  "output": {
+    "primaryImage": {
+      "url": "https://picsum.photos/seed/avatar-cyber-002/512/512",
+      "resolution": "512x512",
+      "format": "png",
+      "fileSize": "312 KB"
+    },
+    "variations": [
+      {
+        "id": "var-001",
+        "description": "Action pose variation",
+        "url": "https://picsum.photos/seed/avatar-cyber-002-v1/512/512"
+      },
+      {
+        "id": "var-002",
+        "description": "Close-up portrait",
+        "url": "https://picsum.photos/seed/avatar-cyber-002-v2/512/512"
+      },
+      {
+        "id": "var-003",
+        "description": "Different color scheme (green neon)",
+        "url": "https://picsum.photos/seed/avatar-cyber-002-v3/512/512"
+      }
+    ],
+    "sizes": {
+      "thumbnail": {
+        "url": "https://picsum.photos/seed/avatar-cyber-002/128/128",
+        "resolution": "128x128"
+      },
+      "profile": {
+        "url": "https://picsum.photos/seed/avatar-cyber-002/256/256",
+        "resolution": "256x256"
+      },
+      "highRes": {
+        "url": "https://picsum.photos/seed/avatar-cyber-002/1024/1024",
+        "resolution": "1024x1024"
+      },
+      "banner": {
+        "url": "https://picsum.photos/seed/avatar-cyber-002-banner/1500/500",
+        "resolution": "1500x500"
+      }
+    }
+  },
+  "useCases": [
+    "Gaming profile avatar",
+    "Twitch/YouTube channel art",
+    "Discord server icon",
+    "NFT character base",
+    "Metaverse avatar"
+  ],
+  "aiModelUsed": "stable-diffusion-xl-avatar",
+  "generationParameters": {
+    "steps": 60,
+    "cfgScale": 8.0,
+    "seed": 1847293,
+    "sampler": "DPM++ 2M Karras",
+    "additionalPrompts": [
+      "cyberpunk 2077 style",
+      "blade runner aesthetic",
+      "detailed neon lighting",
+      "rain effects"
+    ]
+  },
+  "animationReady": {
+    "hasRig": true,
+    "expressionBlendshapes": 52,
+    "supportedFormats": ["VRM", "FBX", "GLB"]
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

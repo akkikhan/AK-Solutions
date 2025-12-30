@@ -1,0 +1,73 @@
+{
+  "id": "voice-sample-002",
+  "text": "Hey everyone! Welcome back to Tech Unfiltered, the podcast where we break down the latest in AI, startups, and everything tech. I'm your host, and today we've got an absolutely incredible episode lined up. We're diving deep into the world of generative AI - how it's changing creative industries, the ethical debates surrounding it, and what it means for your career. Plus, we've got a special guest joining us later who's built a billion-dollar company using nothing but AI tools. Seriously, you don't want to miss this one. So grab your coffee, get comfortable, and let's jump right in!",
+  "voice": {
+    "id": "allison-american-female",
+    "name": "Allison",
+    "gender": "female",
+    "accent": "American",
+    "age": "Young Adult",
+    "style": "Conversational podcast host"
+  },
+  "language": "en-US",
+  "settings": {
+    "speed": 1.1,
+    "pitch": 2,
+    "emphasis": "high",
+    "pauseAfterSentences": 0.2,
+    "breathingPauses": true,
+    "naturalVariation": true
+  },
+  "emotion": "enthusiastic-friendly",
+  "generatedAt": "2024-12-16T11:35:00Z",
+  "creditsUsed": 4,
+  "status": "completed",
+  "output": {
+    "format": "mp3",
+    "sampleRate": 44100,
+    "bitrate": "256 kbps",
+    "channels": "mono",
+    "duration": "45.2 seconds",
+    "fileSize": "1.4 MB",
+    "filename": "podcast-intro-tech-unfiltered.mp3"
+  },
+  "transcript": {
+    "words": 118,
+    "characters": 687,
+    "sentences": 8,
+    "readingLevel": "Conversational"
+  },
+  "waveformData": {
+    "peaks": [0.45, 0.78, 0.92, 0.65, 0.88, 0.71, 0.94, 0.82, 0.67, 0.91],
+    "duration": 45.2
+  },
+  "postProcessing": {
+    "noiseReduction": true,
+    "normalization": -3,
+    "compression": "light",
+    "deEsser": true
+  },
+  "alternativeFormats": {
+    "wav": "podcast-intro-tech-unfiltered.wav",
+    "ogg": "podcast-intro-tech-unfiltered.ogg"
+  },
+  "podcastMetadata": {
+    "showName": "Tech Unfiltered",
+    "episodeType": "intro",
+    "targetLoudness": "-16 LUFS",
+    "optimizedFor": "Spotify, Apple Podcasts"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
