@@ -52,19 +52,14 @@ export async function GET(request: NextRequest) {
   
   try {
     const dbStart = Date.now();
-    // For now, we'll check if MongoDB URI is configured
-    // In production, we'd actually ping the database
-    const mongoUri = process.env.MONGODB_URI;
-    if (mongoUri) {
-      // Import dynamically to avoid issues when DB not configured
-      try {
-        const { default: connectToDatabase } = await import('@/lib/db');
-        await connectToDatabase();
-        dbAvailable = true;
-        dbLatency = Date.now() - dbStart;
-      } catch (dbError) {
-        console.error('Database connection failed:', dbError);
-      }
+    // Import and connect to database
+    const connectToDatabase = (await import('@/lib/db')).default;
+    const mongoose = await connectToDatabase();
+    
+    // Check if connected (readyState: 0=disconnected, 1=connected, 2=connecting, 3=disconnecting)
+    if (mongoose.connection.readyState === 1) {
+      dbAvailable = true;
+      dbLatency = Date.now() - dbStart;
     }
   } catch (error) {
     console.error('Database health check failed:', error);
