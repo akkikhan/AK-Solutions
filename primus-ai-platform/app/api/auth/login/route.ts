@@ -1,5 +1,5 @@
-
 import { NextRequest, NextResponse } from 'next/server';
+import { authService } from '@/lib/services/auth-service';
 import connectToDatabase from '@/lib/db';
 import User from '@/lib/models/User';
 
@@ -14,85 +14,104 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Connect to DB
-    await connectToDatabase();
+    // Use auth service for login
+    const result = await authService.login(email, password);
 
-    // Special case for demo user (as requested by owner)
-    if (email === 'demo@primussolutions.ai' && password === 'demo123') {
-      let user = await User.findOne({ email });
+    if (!result.success) {
+      return NextResponse.json(
+        { success: false, error: result.error || 'Invalid credentials' },
+        { status: 401 }
+      );
+    }
+
+    // Try to sync with database
+    try {
+      await connectToDatabase();
       
-      // Ensure demo user exists in DB
-      if (!user) {
-        user = await User.create({
-          email: 'demo@primussolutions.ai',
-          name: 'Demo User',
-          credits: 5000,
-          plan: 'professional',
-          avatar: '/images/avatars/demo-user.png'
+      let dbUser = await User.findOne({ email });
+      
+      if (!dbUser) {
+        // Create user in database
+        dbUser = await User.create({
+          email,
+          name: result.user?.name || email.split('@')[0],
+          credits: result.user?.credits || 100,
+          plan: result.user?.plan || 'free',
+          avatar: result.user?.avatar,
+          lastLogin: new Date(),
         });
       } else {
         // Update last login
-        user.lastLogin = new Date();
-        await user.save();
+        dbUser.lastLogin = new Date();
+        await dbUser.save();
       }
 
-      return NextResponse.json({
+      // Use database user data
+      const response = NextResponse.json({
         success: true,
         user: {
-          id: user._id.toString(),
-          email: user.email,
-          name: user.name,
-          credits: user.credits,
-          plan: user.plan,
-          avatar: user.avatar,
-          createdAt: user.createdAt,
-          lastLogin: user.lastLogin
-        }
+          id: dbUser._id.toString(),
+          email: dbUser.email,
+          name: dbUser.name,
+          credits: dbUser.credits,
+          plan: dbUser.plan,
+          avatar: dbUser.avatar,
+          createdAt: dbUser.createdAt,
+          lastLogin: dbUser.lastLogin,
+        },
+        token: result.token,
+        provider: result.provider,
       });
-    }
 
-    // Normal user login
-    // In a real app, verify password hash. Here we simulate it or check simple equality if we stored plain text (don't do this in prod)
-    // For this dev phase, we'll allow login if user exists and password matches 'demo123' or whatever logic you want.
-    // The user said "Authentication is still using the mock system... its fine".
-    // So we will stick to the mock logic: any email with password 'demo123' is valid, BUT we check/create in DB.
-
-    if (password === 'demo123') {
-      let user = await User.findOne({ email });
-
-      if (!user) {
-        // Auto-register for dev convenience if using standard password
-        user = await User.create({
-          email,
-          name: email.split('@')[0],
-          credits: 100,
-          plan: 'free'
+      // Set auth cookies
+      if (result.token) {
+        response.cookies.set('auth-token', result.token, {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === 'production',
+          sameSite: 'lax',
+          maxAge: 60 * 60 * 24,
+          path: '/',
         });
-      } else {
-        user.lastLogin = new Date();
-        await user.save();
+        response.cookies.set('auth-provider', result.provider, {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === 'production',
+          sameSite: 'lax',
+          maxAge: 60 * 60 * 24 * 7,
+          path: '/',
+        });
       }
 
-      return NextResponse.json({
+      return response;
+    } catch (dbError) {
+      console.log('Database not available, using mock data');
+      
+      // Return mock user data
+      const response = NextResponse.json({
         success: true,
-        user: {
-          id: user._id.toString(),
-          email: user.email,
-          name: user.name,
-          credits: user.credits,
-          plan: user.plan,
-          avatar: user.avatar,
-          createdAt: user.createdAt,
-          lastLogin: user.lastLogin
-        }
+        user: result.user,
+        token: result.token,
+        provider: result.provider,
       });
+
+      if (result.token) {
+        response.cookies.set('auth-token', result.token, {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === 'production',
+          sameSite: 'lax',
+          maxAge: 60 * 60 * 24,
+          path: '/',
+        });
+        response.cookies.set('auth-provider', result.provider, {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === 'production',
+          sameSite: 'lax',
+          maxAge: 60 * 60 * 24 * 7,
+          path: '/',
+        });
+      }
+
+      return response;
     }
-
-    return NextResponse.json(
-      { success: false, error: 'Invalid credentials' },
-      { status: 401 }
-    );
-
   } catch (error: any) {
     console.error('Login error:', error);
     return NextResponse.json(
@@ -101,6 +120,3 @@ export async function POST(request: NextRequest) {
     );
   }
 }
-
-
-
