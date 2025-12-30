@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkOllamaAvailable, listOllamaModels, getDefaultModel } from '@/lib/services/ollama';
+import { getStorageProviderName, storageService } from '@/lib/services/storage-service';
 
 export interface HealthStatus {
   status: 'healthy' | 'degraded' | 'unhealthy';
@@ -66,9 +67,16 @@ export async function GET(request: NextRequest) {
   }
   
   // Check Storage
-  const storageType = process.env.AZURE_BLOB_CONNECTION_STRING 
-    ? 'azure' 
-    : 'local';
+  const storageType = getStorageProviderName();
+  let storageAvailable = true;
+  
+  try {
+    // Quick test: check if we can access the storage service
+    await storageService.listFiles('health-check-test');
+  } catch (error) {
+    storageAvailable = false;
+    console.error('Storage health check failed:', error);
+  }
   
   // Determine overall status
   let status: 'healthy' | 'degraded' | 'unhealthy' = 'healthy';
@@ -93,10 +101,10 @@ export async function GET(request: NextRequest) {
         available: dbAvailable,
         latency: dbLatency,
       },
-      storage: {
-        available: true, // Local storage always available
-        type: storageType,
-      },
+    storage: {
+      available: storageAvailable,
+      type: storageType,
+    },
     },
     version: process.env.npm_package_version || '1.0.0',
     environment: process.env.NODE_ENV || 'development',
