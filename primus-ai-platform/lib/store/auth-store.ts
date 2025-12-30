@@ -1,7 +1,9 @@
+// Primus Solutions - Authentication Store (Zustand)
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { User } from '../types';
+import { authenticateUser, mockUsers } from '../mock-data/users';
 
 interface AuthState {
   user: User | null;
@@ -28,28 +30,17 @@ export const useAuthStore = create<AuthState>()(
       login: async (email: string, password: string) => {
         set({ isLoading: true, error: null });
         
-        try {
-          const response = await fetch('/api/auth/login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password }),
-          });
-
-          const data = await response.json();
-
-          if (data.success && data.user) {
-            set({ user: data.user, isAuthenticated: true, isLoading: false });
-            return true;
-          } else {
-            set({ 
-              error: data.error || 'Login failed',
-              isLoading: false 
-            });
-            return false;
-          }
-        } catch (error) {
+        // Simulate API call delay
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        
+        const user = authenticateUser(email, password);
+        
+        if (user) {
+          set({ user, isAuthenticated: true, isLoading: false });
+          return true;
+        } else {
           set({ 
-            error: 'Network error occurred',
+            error: 'Invalid email or password. Try demo@primussolutions.ai / demo123',
             isLoading: false 
           });
           return false;
@@ -63,32 +54,32 @@ export const useAuthStore = create<AuthState>()(
       register: async (email: string, password: string, name: string) => {
         set({ isLoading: true, error: null });
         
-        try {
-          const response = await fetch('/api/auth/register', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password, name }),
-          });
-
-          const data = await response.json();
-
-          if (data.success && data.user) {
-            set({ user: data.user, isAuthenticated: true, isLoading: false });
-            return true;
-          } else {
-            set({ 
-              error: data.error || 'Registration failed',
-              isLoading: false 
-            });
-            return false;
-          }
-        } catch (error) {
+        // Simulate API call delay
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        
+        // Check if email already exists
+        const existingUser = mockUsers.find(u => u.email === email);
+        if (existingUser) {
           set({ 
-            error: 'Network error occurred',
+            error: 'An account with this email already exists',
             isLoading: false 
           });
           return false;
         }
+        
+        // Create new user (mock)
+        const newUser: User = {
+          id: `user-${Date.now()}`,
+          email,
+          name,
+          credits: 100, // Free credits for new users
+          plan: 'free',
+          createdAt: new Date(),
+          lastLogin: new Date(),
+        };
+        
+        set({ user: newUser, isAuthenticated: true, isLoading: false });
+        return true;
       },
 
       clearError: () => {
@@ -99,7 +90,6 @@ export const useAuthStore = create<AuthState>()(
         const { user } = get();
         if (user) {
           set({ user: { ...user, credits: user.credits + amount } });
-          // Ideally sync with DB here too via API
         }
       },
     }),
