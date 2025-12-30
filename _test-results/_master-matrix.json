@@ -1,0 +1,355 @@
+{
+  "generated_at": "2025-12-21T11:14:58.711Z",
+  "total_tools": 58,
+  "total_test_cases": 4849,
+  "matrices": [
+    {
+      "tool_name": "Primus Chat",
+      "tool_slug": "text-generator",
+      "total_cases": 80,
+      "matrix_file": "text-generator_matrix.json"
+    },
+    {
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "total_cases": 80,
+      "matrix_file": "llm-playground_matrix.json"
+    },
+    {
+      "tool_name": "Prompt Expert",
+      "tool_slug": "prompt-expert",
+      "total_cases": 80,
+      "matrix_file": "prompt-expert_matrix.json"
+    },
+    {
+      "tool_name": "Prompt Expert 2.0",
+      "tool_slug": "prompt-expert-2",
+      "total_cases": 80,
+      "matrix_file": "prompt-expert-2_matrix.json"
+    },
+    {
+      "tool_name": "Drawing Prompt Expert",
+      "tool_slug": "drawing-prompt-expert",
+      "total_cases": 90,
+      "matrix_file": "drawing-prompt-expert_matrix.json"
+    },
+    {
+      "tool_name": "Copywriting Assistant",
+      "tool_slug": "copywriting-assistant",
+      "total_cases": 80,
+      "matrix_file": "copywriting-assistant_matrix.json"
+    },
+    {
+      "tool_name": "E-commerce Copywriting",
+      "tool_slug": "ecommerce-copywriting",
+      "total_cases": 80,
+      "matrix_file": "ecommerce-copywriting_matrix.json"
+    },
+    {
+      "tool_name": "Paper Writing",
+      "tool_slug": "paper-writing",
+      "total_cases": 80,
+      "matrix_file": "paper-writing_matrix.json"
+    },
+    {
+      "tool_name": "Novel Writing",
+      "tool_slug": "novel-writing",
+      "total_cases": 80,
+      "matrix_file": "novel-writing_matrix.json"
+    },
+    {
+      "tool_name": "Master Translator",
+      "tool_slug": "master-translator",
+      "total_cases": 80,
+      "matrix_file": "master-translator_matrix.json"
+    },
+    {
+      "tool_name": "Answer Machine",
+      "tool_slug": "answer-machine",
+      "total_cases": 80,
+      "matrix_file": "answer-machine_matrix.json"
+    },
+    {
+      "tool_name": "Facts Proof",
+      "tool_slug": "facts-proof",
+      "total_cases": 80,
+      "matrix_file": "facts-proof_matrix.json"
+    },
+    {
+      "tool_name": "Webpage Summary",
+      "tool_slug": "webpage-summary",
+      "total_cases": 80,
+      "matrix_file": "webpage-summary_matrix.json"
+    },
+    {
+      "tool_name": "Academic Paper Search",
+      "tool_slug": "academic-paper-search",
+      "total_cases": 80,
+      "matrix_file": "academic-paper-search_matrix.json"
+    },
+    {
+      "tool_name": "Patent Search",
+      "tool_slug": "patent-search",
+      "total_cases": 80,
+      "matrix_file": "patent-search_matrix.json"
+    },
+    {
+      "tool_name": "Resume Creation",
+      "tool_slug": "resume-creation",
+      "total_cases": 80,
+      "matrix_file": "resume-creation_matrix.json"
+    },
+    {
+      "tool_name": "Financial Assistant",
+      "tool_slug": "financial-assistant",
+      "total_cases": 80,
+      "matrix_file": "financial-assistant_matrix.json"
+    },
+    {
+      "tool_name": "Primus Imagine",
+      "tool_slug": "image-generator",
+      "total_cases": 90,
+      "matrix_file": "image-generator_matrix.json"
+    },
+    {
+      "tool_name": "Image Toolbox",
+      "tool_slug": "image-toolbox",
+      "total_cases": 90,
+      "matrix_file": "image-toolbox_matrix.json"
+    },
+    {
+      "tool_name": "Image Translation",
+      "tool_slug": "image-translation",
+      "total_cases": 90,
+      "matrix_file": "image-translation_matrix.json"
+    },
+    {
+      "tool_name": "Photo Restoration",
+      "tool_slug": "photo-restoration",
+      "total_cases": 90,
+      "matrix_file": "photo-restoration_matrix.json"
+    },
+    {
+      "tool_name": "E-commerce Image Generator",
+      "tool_slug": "ecommerce-image-generator",
+      "total_cases": 90,
+      "matrix_file": "ecommerce-image-generator_matrix.json"
+    },
+    {
+      "tool_name": "ID Photo Generator",
+      "tool_slug": "id-photo-generator",
+      "total_cases": 90,
+      "matrix_file": "id-photo-generator_matrix.json"
+    },
+    {
+      "tool_name": "Primus Avatar",
+      "tool_slug": "avatar-creator",
+      "total_cases": 90,
+      "matrix_file": "avatar-creator_matrix.json"
+    },
+    {
+      "tool_name": "Avatar Generator",
+      "tool_slug": "avatar-generator",
+      "total_cases": 90,
+      "matrix_file": "avatar-generator_matrix.json"
+    },
+    {
+      "tool_name": "Portrait Studio",
+      "tool_slug": "portrait-studio",
+      "total_cases": 80,
+      "matrix_file": "portrait-studio_matrix.json"
+    },
+    {
+      "tool_name": "Talking Photo",
+      "tool_slug": "talking-photo",
+      "total_cases": 90,
+      "matrix_file": "talking-photo_matrix.json"
+    },
+    {
+      "tool_name": "Virtual Try On",
+      "tool_slug": "virtual-tryon",
+      "total_cases": 90,
+      "matrix_file": "virtual-tryon_matrix.json"
+    },
+    {
+      "tool_name": "Vector Graphics",
+      "tool_slug": "vector-graphics",
+      "total_cases": 90,
+      "matrix_file": "vector-graphics_matrix.json"
+    },
+    {
+      "tool_name": "Image Creative Station",
+      "tool_slug": "image-creative-station",
+      "total_cases": 90,
+      "matrix_file": "image-creative-station_matrix.json"
+    },
+    {
+      "tool_name": "Image Arena",
+      "tool_slug": "image-arena",
+      "total_cases": 90,
+      "matrix_file": "image-arena_matrix.json"
+    },
+    {
+      "tool_name": "Lora Style Creative Hub",
+      "tool_slug": "lora-creative-hub",
+      "total_cases": 90,
+      "matrix_file": "lora-creative-hub_matrix.json"
+    },
+    {
+      "tool_name": "Card Generation",
+      "tool_slug": "card-generation",
+      "total_cases": 90,
+      "matrix_file": "card-generation_matrix.json"
+    },
+    {
+      "tool_name": "Red Pocket Cover",
+      "tool_slug": "red-pocket-cover",
+      "total_cases": 90,
+      "matrix_file": "red-pocket-cover_matrix.json"
+    },
+    {
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "total_cases": 144,
+      "matrix_file": "video-generator_matrix.json"
+    },
+    {
+      "tool_name": "Real-time Video Translation",
+      "tool_slug": "video-translation",
+      "total_cases": 144,
+      "matrix_file": "video-translation_matrix.json"
+    },
+    {
+      "tool_name": "Video Summarizer",
+      "tool_slug": "video-summarizer",
+      "total_cases": 144,
+      "matrix_file": "video-summarizer_matrix.json"
+    },
+    {
+      "tool_name": "Video Deep Translation",
+      "tool_slug": "video-deep-translation",
+      "total_cases": 144,
+      "matrix_file": "video-deep-translation_matrix.json"
+    },
+    {
+      "tool_name": "Video Creation Hub",
+      "tool_slug": "video-creation-hub",
+      "total_cases": 144,
+      "matrix_file": "video-creation-hub_matrix.json"
+    },
+    {
+      "tool_name": "Video Arena",
+      "tool_slug": "video-arena",
+      "total_cases": 144,
+      "matrix_file": "video-arena_matrix.json"
+    },
+    {
+      "tool_name": "Primus Voice",
+      "tool_slug": "voice-generator",
+      "total_cases": 9,
+      "matrix_file": "voice-generator_matrix.json"
+    },
+    {
+      "tool_name": "Voice Call",
+      "tool_slug": "voice-call",
+      "total_cases": 9,
+      "matrix_file": "voice-call_matrix.json"
+    },
+    {
+      "tool_name": "Podcast Generator",
+      "tool_slug": "podcast-generator",
+      "total_cases": 9,
+      "matrix_file": "podcast-generator_matrix.json"
+    },
+    {
+      "tool_name": "Voice Arena",
+      "tool_slug": "voice-arena",
+      "total_cases": 9,
+      "matrix_file": "voice-arena_matrix.json"
+    },
+    {
+      "tool_name": "Primus Docs",
+      "tool_slug": "document-editor",
+      "total_cases": 80,
+      "matrix_file": "document-editor_matrix.json"
+    },
+    {
+      "tool_name": "PDF Toolbox",
+      "tool_slug": "pdf-toolbox",
+      "total_cases": 80,
+      "matrix_file": "pdf-toolbox_matrix.json"
+    },
+    {
+      "tool_name": "Web Page Generator",
+      "tool_slug": "webpage-generator",
+      "total_cases": 80,
+      "matrix_file": "webpage-generator_matrix.json"
+    },
+    {
+      "tool_name": "Web Page Generator 2.0",
+      "tool_slug": "webpage-generator-2",
+      "total_cases": 80,
+      "matrix_file": "webpage-generator-2_matrix.json"
+    },
+    {
+      "tool_name": "Deploy Web Pages",
+      "tool_slug": "deploy-webpages",
+      "total_cases": 80,
+      "matrix_file": "deploy-webpages_matrix.json"
+    },
+    {
+      "tool_name": "Whiteboard",
+      "tool_slug": "whiteboard",
+      "total_cases": 80,
+      "matrix_file": "whiteboard_matrix.json"
+    },
+    {
+      "tool_name": "Music Production",
+      "tool_slug": "music-production",
+      "total_cases": 9,
+      "matrix_file": "music-production_matrix.json"
+    },
+    {
+      "tool_name": "Primus Code",
+      "tool_slug": "code-assistant",
+      "total_cases": 80,
+      "matrix_file": "code-assistant_matrix.json"
+    },
+    {
+      "tool_name": "Code Arena",
+      "tool_slug": "code-arena",
+      "total_cases": 80,
+      "matrix_file": "code-arena_matrix.json"
+    },
+    {
+      "tool_name": "Code Sandbox",
+      "tool_slug": "code-sandbox",
+      "total_cases": 80,
+      "matrix_file": "code-sandbox_matrix.json"
+    },
+    {
+      "tool_name": "Primus Analytics",
+      "tool_slug": "data-analyzer",
+      "total_cases": 80,
+      "matrix_file": "data-analyzer_matrix.json"
+    },
+    {
+      "tool_name": "Model Judge",
+      "tool_slug": "model-judge",
+      "total_cases": 80,
+      "matrix_file": "model-judge_matrix.json"
+    },
+    {
+      "tool_name": "Primus Slides",
+      "tool_slug": "presentation-maker",
+      "total_cases": 80,
+      "matrix_file": "presentation-maker_matrix.json"
+    },
+    {
+      "tool_name": "ComfyUI Toolbox",
+      "tool_slug": "comfyui-toolbox",
+      "total_cases": 90,
+      "matrix_file": "comfyui-toolbox_matrix.json"
+    }
+  ]
+}

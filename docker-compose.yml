@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  # MongoDB (Cosmos DB Emulator alternative for local dev)
+  mongodb:
+    image: mongo:latest
+    container_name: primus_mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=password
+    volumes:
+      - mongodb_data:/data/db
+
+  # Redis for caching (optional but good for production-like env)
+  redis:
+    image: redis:alpine
+    container_name: primus_redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  mongodb_data:
+

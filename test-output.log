@@ -1,0 +1,891 @@
+
+
+========================================
+TESTING ALL BUILDERS
+========================================
+
+
+[EASY] Testing Builders | Component Builder
+  Endpoint: POST /api/builders/component
+  [ERROR] Unable to connect to the remote server
+False
+
+[MEDIUM] Testing Builders | Component Builder
+  Endpoint: POST /api/builders/component
+  [ERROR] Unable to connect to the remote server
+False
+
+[COMPLEX] Testing Builders | Component Builder
+  Endpoint: POST /api/builders/component
+  [ERROR] Unable to connect to the remote server
+False
+
+[VERY_COMPLEX] Testing Builders | Component Builder
+  Endpoint: POST /api/builders/component
+  [ERROR] Unable to connect to the remote server
+False
+
+[HUMANITY_LAST_EXAM] Testing Builders | Component Builder
+  Endpoint: POST /api/builders/component
+  [ERROR] Unable to connect to the remote server
+False
+
+[EASY] Testing Builders | APK Builder
+  Endpoint: POST /api/builders/apk
+  [ERROR] Unable to connect to the remote server
+False
+
+[MEDIUM] Testing Builders | APK Builder
+  Endpoint: POST /api/builders/apk
+  [ERROR] Unable to connect to the remote server
+False
+
+[COMPLEX] Testing Builders | APK Builder
+  Endpoint: POST /api/builders/apk
+  [ERROR] Unable to connect to the remote server
+False
+
+[VERY_COMPLEX] Testing Builders | APK Builder
+  Endpoint: POST /api/builders/apk
+  [ERROR] Unable to connect to the remote server
+False
+
+[HUMANITY_LAST_EXAM] Testing Builders | APK Builder
+  Endpoint: POST /api/builders/apk
+  [ERROR] Unable to connect to the remote server
+False
+
+[EASY] Testing Builders | iOS Builder
+  Endpoint: POST /api/builders/ios
+  [ERROR] Unable to connect to the remote server
+False
+
+[MEDIUM] Testing Builders | iOS Builder
+  Endpoint: POST /api/builders/ios
+  [ERROR] Unable to connect to the remote server
+False
+
+[COMPLEX] Testing Builders | iOS Builder
+  Endpoint: POST /api/builders/ios
+  [ERROR] Unable to connect to the remote server
+False
+
+[VERY_COMPLEX] Testing Builders | iOS Builder
+  Endpoint: POST /api/builders/ios
+  [ERROR] Unable to connect to the remote server
+False
+
+[HUMANITY_LAST_EXAM] Testing Builders | iOS Builder
+  Endpoint: POST /api/builders/ios
+  [ERROR] Unable to connect to the remote server
+False
+
+[EASY] Testing Builders | Website Builder
+  Endpoint: POST /api/builders/website
+  [ERROR] Unable to connect to the remote server
+False
+
+[MEDIUM] Testing Builders | Website Builder
+  Endpoint: POST /api/builders/website
+  [ERROR] Unable to connect to the remote server
+False
+
+[COMPLEX] Testing Builders | Website Builder
+  Endpoint: POST /api/builders/website
+  [ERROR] Unable to connect to the remote server
+False
+
+[VERY_COMPLEX] Testing Builders | Website Builder
+  Endpoint: POST /api/builders/website
+  [ERROR] Unable to connect to the remote server
+False
+
+[HUMANITY_LAST_EXAM] Testing Builders | Website Builder
+  Endpoint: POST /api/builders/website
+  [ERROR] Unable to connect to the remote server
+False
+
+[EASY] Testing Builders | Agent Builder
+  Endpoint: POST /api/agents
+  [ERROR] Unable to connect to the remote server
+False
+
+[MEDIUM] Testing Builders | Agent Builder
+  Endpoint: POST /api/agents
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[COMPLEX] Testing Builders | Agent Builder
+  Endpoint: POST /api/agents
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[VERY_COMPLEX] Testing Builders | Agent Builder
+  Endpoint: POST /api/agents
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[HUMANITY_LAST_EXAM] Testing Builders | Agent Builder
+  Endpoint: POST /api/agents
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[EASY] Testing Builders | MCP Builder
+  Endpoint: POST /api/mcp
+  [ERROR] The remote server returned an error: (400) Bad Request.
+False
+
+[MEDIUM] Testing Builders | MCP Builder
+  Endpoint: POST /api/mcp
+  [ERROR] The remote server returned an error: (400) Bad Request.
+False
+
+[COMPLEX] Testing Builders | MCP Builder
+  Endpoint: POST /api/mcp
+  [ERROR] The remote server returned an error: (400) Bad Request.
+False
+
+[VERY_COMPLEX] Testing Builders | MCP Builder
+  Endpoint: POST /api/mcp
+  [ERROR] The remote server returned an error: (400) Bad Request.
+False
+
+[HUMANITY_LAST_EXAM] Testing Builders | MCP Builder
+  Endpoint: POST /api/mcp
+  [ERROR] The remote server returned an error: (400) Bad Request.
+False
+
+
+========================================
+TESTING ALL GENERATORS
+========================================
+
+
+[EASY] Testing Generators | Text Generator
+  Endpoint: POST /api/models/generate
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[MEDIUM] Testing Generators | Text Generator
+  Endpoint: POST /api/models/generate
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[COMPLEX] Testing Generators | Text Generator
+  Endpoint: POST /api/models/generate
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[VERY_COMPLEX] Testing Generators | Text Generator
+  Endpoint: POST /api/models/generate
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[HUMANITY_LAST_EXAM] Testing Generators | Text Generator
+  Endpoint: POST /api/models/generate
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[EASY] Testing Generators | Image Generator
+  Endpoint: POST /api/generate/image
+  [ERROR] The remote server returned an error: (401) Unauthorized.
+False
+
+[MEDIUM] Testing Generators | Image Generator
+  Endpoint: POST /api/generate/image
+  [ERROR] The remote server returned an error: (401) Unauthorized.
+False
+
+[COMPLEX] Testing Generators | Image Generator
+  Endpoint: POST /api/generate/image
+  [ERROR] The remote server returned an error: (401) Unauthorized.
+False
+
+[VERY_COMPLEX] Testing Generators | Image Generator
+  Endpoint: POST /api/generate/image
+  [ERROR] The remote server returned an error: (401) Unauthorized.
+False
+
+[HUMANITY_LAST_EXAM] Testing Generators | Image Generator
+  Endpoint: POST /api/generate/image
+  [ERROR] The remote server returned an error: (401) Unauthorized.
+False
+  [INFO] Generating image first for video...
+  [SKIP] Image generation failed: The remote server returned an error: (401) Unauthorized., skipping video test
+  [INFO] Generating image first for video...
+  [SKIP] Image generation failed: The remote server returned an error: (401) Unauthorized., skipping video test
+  [INFO] Generating image first for video...
+  [SKIP] Image generation failed: The remote server returned an error: (401) Unauthorized., skipping video test
+  [INFO] Generating image first for video...
+  [SKIP] Image generation failed: The remote server returned an error: (401) Unauthorized., skipping video test
+  [INFO] Generating image first for video...
+  [SKIP] Image generation failed: The remote server returned an error: (401) Unauthorized., skipping video test
+
+[EASY] Testing Generators | Voice Generator
+  Endpoint: POST /api/generate/voice
+  [ERROR] The remote server returned an error: (401) Unauthorized.
+False
+
+[MEDIUM] Testing Generators | Voice Generator
+  Endpoint: POST /api/generate/voice
+  [ERROR] The remote server returned an error: (401) Unauthorized.
+False
+
+[COMPLEX] Testing Generators | Voice Generator
+  Endpoint: POST /api/generate/voice
+  [ERROR] The remote server returned an error: (401) Unauthorized.
+False
+
+[VERY_COMPLEX] Testing Generators | Voice Generator
+  Endpoint: POST /api/generate/voice
+  [ERROR] The remote server returned an error: (401) Unauthorized.
+False
+
+[HUMANITY_LAST_EXAM] Testing Generators | Voice Generator
+  Endpoint: POST /api/generate/voice
+  [ERROR] The remote server returned an error: (401) Unauthorized.
+False
+
+
+========================================
+TESTING OTHER AI TOOLS
+========================================
+
+
+[EASY] Testing Tools | Code Assistant
+  Endpoint: POST /api/agents
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[MEDIUM] Testing Tools | Code Assistant
+  Endpoint: POST /api/agents
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[COMPLEX] Testing Tools | Code Assistant
+  Endpoint: POST /api/agents
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[VERY_COMPLEX] Testing Tools | Code Assistant
+  Endpoint: POST /api/agents
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[HUMANITY_LAST_EXAM] Testing Tools | Code Assistant
+  Endpoint: POST /api/agents
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[EASY] Testing Tools | Document Editor
+  Endpoint: POST /api/agents
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[MEDIUM] Testing Tools | Document Editor
+  Endpoint: POST /api/agents
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[COMPLEX] Testing Tools | Document Editor
+  Endpoint: POST /api/agents
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[VERY_COMPLEX] Testing Tools | Document Editor
+  Endpoint: POST /api/agents
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[HUMANITY_LAST_EXAM] Testing Tools | Document Editor
+  Endpoint: POST /api/agents
+  [ERROR] The remote server returned an error: (500) Internal Server Error.
+False
+
+[INFO] Testing Model Hub...
+
+[EASY] Testing Tools | Model Hub
+  Endpoint: GET /api/models/status
+  [PASS] (0.9s)
+True
+
+[EASY] Testing Tools | Model Hub
+  Endpoint: GET /api/models
+  [PASS] (0.5s)
+True
+
+
+========================================
+GENERATING COMPREHENSIVE REPORT
+========================================
+
+Measure-Object : The property "Duration" cannot be found in the input for any 
+objects.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:410 char:27
++ ... cript:AllResults | Measure-Object -Property Duration -Average).Averag ...
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Measure-Object], PSArgumen 
+   tException
+    + FullyQualifiedErrorId : GenericMeasurePropertyNotFound,Microsoft.PowerSh 
+   ell.Commands.MeasureObjectCommand
+Total Tests: 57
+Passed: 2
+Failed: 55
+Average Duration: 0s
+Pass Rate: 3.5%
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+Select-Object : Property "ErrorMessage" cannot be found.
+At C:\Users\Akki\primus-solution\scripts\comprehensive-hardcore-test-all-tools.
+ps1:481 char:73
++ ... _.ErrorMessage } | Select-Object -ExpandProperty ErrorMessage -Unique
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (System.Collections.Hashtable:P 
+   SObject) [Select-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Comm 
+   ands.SelectObjectCommand
+ 
+
+[SUCCESS] Comprehensive test report generated: COMPREHENSIVE_HARDCORE_TEST_REPORT.md
+
+=== FINAL SUMMARY ===
+All tests completed. Check COMPREHENSIVE_HARDCORE_TEST_REPORT.md for details.

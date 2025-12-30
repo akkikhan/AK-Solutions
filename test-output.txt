@@ -1,0 +1,384 @@
+# Simple Todo List App
+
+I'll create a clean, functional todo list application with all the essential features: adding tasks, marking them as complete, deleting tasks, and filtering options.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Todo List</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .input-section {
+            display: flex;
+            margin-bottom: 25px;
+        }
+        
+        #todo-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px 0 0 5px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        #todo-input:focus {
+            border-color: #2575fc;
+        }
+        
+        #add-btn {
+            background-color: #2575fc;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        #add-btn:hover {
+            background-color: #1a68e8;
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            background: none;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active {
+            background-color: #2575fc;
+            color: white;
+        }
+        
+        .filter-btn:not(.active):hover {
+            background-color: #f0f0f0;
+        }
+        
+        #todo-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .todo-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .todo-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .todo-item.completed .todo-text {
+            text-decoration: line-through;
+            color: #888;
+        }
+        
+        .todo-checkbox {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .todo-text {
+            flex: 1;
+            font-size: 16px;
+            color: #333;
+            word-break: break-word;
+            padding-right: 10px;
+        }
+        
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            font-size: 18px;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .delete-btn:hover {
+            background-color: #ffebee;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 14px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .input-section {
+                flex-direction: column;
+            }
+            
+            #todo-input {
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+            
+            #add-btn {
+                border-radius: 5px;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>My Todo List</h1>
+        
+        <div class="input-section">
+            <input type="text" id="todo-input" placeholder="Add a new task...">
+            <button id="add-btn">Add</button>
+        </div>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+        
+        <ul id="todo-list">
+            <!-- Todo items will be added here dynamically -->
+        </ul>
+        
+        <div class="stats">
+            <span id="total-count">Total: 0</span>
+            <span id="completed-count">Completed: 0</span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM elements
+            const todoInput = document.getElementById('todo-input');
+            const addBtn = document.getElementById('add-btn');
+            const todoList = document.getElementById('todo-list');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const totalCount = document.getElementById('total-count');
+            const completedCount = document.getElementById('completed-count');
+            
+            // State
+            let todos = JSON.parse(localStorage.getItem('todos')) || [];
+            let currentFilter = 'all';
+            
+            // Initialize the app
+            renderTodos();
+            updateStats();
+            
+            // Event listeners
+            addBtn.addEventListener('click', addTodo);
+            todoInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addTodo();
+            });
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.dataset.filter;
+                    renderTodos();
+                });
+            });
+            
+            // Functions
+            function addTodo() {
+                const text = todoInput.value.trim();
+                if (text === '') return;
+                
+                const newTodo = {
+                    id: Date.now(),
+                    text: text,
+                    completed: false
+                };
+                
+                todos.push(newTodo);
+                saveToLocalStorage();
+                renderTodos();
+                updateStats();
+                
+                todoInput.value = '';
+                todoInput.focus();
+            }
+            
+            function deleteTodo(id) {
+                todos = todos.filter(todo => todo.id !== id);
+                saveToLocalStorage();
+                renderTodos();
+                updateStats();
+            }
+            
+            function toggleComplete(id) {
+                todos = todos.map(todo => {
+                    if (todo.id === id) {
+                        return {...todo, completed: !todo.completed};
+                    }
+                    return todo;
+                });
+                saveToLocalStorage();
+                renderTodos();
+                updateStats();
+            }
+            
+            function renderTodos() {
+                // Filter todos based on current filter
+                let filteredTodos = [];
+                if (currentFilter === 'all') {
+                    filteredTodos = todos;
+                } else if (currentFilter === 'active') {
+                    filteredTodos = todos.filter(todo => !todo.completed);
+                } else if (currentFilter === 'completed') {
+                    filteredTodos = todos.filter(todo => todo.completed);
+                }
+                
+                // Clear the list
+                todoList.innerHTML = '';
+                
+                // Render todos
+                if (filteredTodos.length === 0) {
+                    const emptyMessage = document.createElement('li');
+                    emptyMessage.textContent = currentFilter === 'all' 
+                        ? 'No tasks yet. Add a new task!' 
+                        : `No ${currentFilter} tasks.`;
+                    emptyMessage.style.textAlign = 'center';
+                    emptyMessage.style.color = '#888';
+                    emptyMessage.style.padding = '20px';
+                    todoList.appendChild(emptyMessage);
+                    return;
+                }
+                
+                filteredTodos.forEach(todo => {
+                    const li = document.createElement('li');
+                    li.className = 'todo-item';
+                    if (todo.completed) {
+                        li.classList.add('completed');
+                    }
+                    
+                    li.innerHTML = `
+                        <input type="checkbox" class="todo-checkbox" ${todo.completed ? 'checked' : ''}>
+                        <span class="todo-text">${todo.text}</span>
+                        <button class="delete-btn">✕</button>
+                    `;
+                    
+                    const checkbox = li.querySelector('.todo-checkbox');
+                    const deleteBtn = li.querySelector('.delete-btn');
+                    
+                    checkbox.addEventListener('change', () => toggleComplete(todo.id));
+                    deleteBtn.addEventListener('click', () => deleteTodo(todo.id));
+                    
+                    todoList.appendChild(li);
+                });
+            }
+            
+            function updateStats() {
+                const total = todos.length;
+                const completed = todos.filter(todo => todo.completed).length;
+                
+                totalCount.textContent = `Total: ${total}`;
+                completedCount.textContent = `Completed: ${completed}`;
+            }
+            
+            function saveToLocalStorage() {
+                localStorage.setItem('todos', JSON.stringify(todos));
+            }
+        });
+    </script>
+</body>
+</html>
+```
+
+## Features of this Todo List App:
+
+1. **Add Tasks**: Type in the input field and click "Add" or press Enter
+2. **Mark as Complete**: Check the checkbox to mark tasks as completed
+3. **Delete Tasks**: Click the "✕" button to remove tasks
+4. **Filter Tasks**: View all, active, or completed tasks
+5. **Statistics**: See total tasks and completed count
+6. **Persistent Storage**: Todos are saved in localStorage so they persist after page refresh
+7. **Responsive Design**: Works well on both desktop and mobile devices
+8. **Visual Feedback**: Smooth animations and hover effects
+
+The app has a clean, modern design with a gradient background and card-based layout. The interface is intuitive and provides immediate visual feedback when interacting with tasks.
+
+To use the app, simply open the HTML file in any modern browser. All data is stored locally in your browser.

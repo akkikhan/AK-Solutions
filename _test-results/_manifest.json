@@ -1,0 +1,1681 @@
+{
+  "repository": "primus-solution",
+  "scan_date": "2025-12-21T11:11:29.560Z",
+  "tools": [
+    {
+      "name": "Primus Chat",
+      "slug": "text-generator",
+      "type": "text",
+      "category": "text",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "LLM Playground",
+      "slug": "llm-playground",
+      "type": "text",
+      "category": "text",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Prompt Expert",
+      "slug": "prompt-expert",
+      "type": "text",
+      "category": "text",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Prompt Expert 2.0",
+      "slug": "prompt-expert-2",
+      "type": "text",
+      "category": "text",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Drawing Prompt Expert",
+      "slug": "drawing-prompt-expert",
+      "type": "image",
+      "category": "image",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    },
+    {
+      "name": "Copywriting Assistant",
+      "slug": "copywriting-assistant",
+      "type": "text",
+      "category": "text",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "E-commerce Copywriting",
+      "slug": "ecommerce-copywriting",
+      "type": "text",
+      "category": "text",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Paper Writing",
+      "slug": "paper-writing",
+      "type": "text",
+      "category": "text",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Novel Writing",
+      "slug": "novel-writing",
+      "type": "text",
+      "category": "text",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Master Translator",
+      "slug": "master-translator",
+      "type": "text",
+      "category": "text",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Answer Machine",
+      "slug": "answer-machine",
+      "type": "text",
+      "category": "text",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Facts Proof",
+      "slug": "facts-proof",
+      "type": "text",
+      "category": "text",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Webpage Summary",
+      "slug": "webpage-summary",
+      "type": "text",
+      "category": "text",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Academic Paper Search",
+      "slug": "academic-paper-search",
+      "type": "text",
+      "category": "text",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Patent Search",
+      "slug": "patent-search",
+      "type": "text",
+      "category": "text",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Resume Creation",
+      "slug": "resume-creation",
+      "type": "text",
+      "category": "document",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Financial Assistant",
+      "slug": "financial-assistant",
+      "type": "text",
+      "category": "analytics",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Primus Imagine",
+      "slug": "image-generator",
+      "type": "image",
+      "category": "image",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    },
+    {
+      "name": "Image Toolbox",
+      "slug": "image-toolbox",
+      "type": "image",
+      "category": "image",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    },
+    {
+      "name": "Image Translation",
+      "slug": "image-translation",
+      "type": "image",
+      "category": "image",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    },
+    {
+      "name": "Photo Restoration",
+      "slug": "photo-restoration",
+      "type": "image",
+      "category": "image",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    },
+    {
+      "name": "E-commerce Image Generator",
+      "slug": "ecommerce-image-generator",
+      "type": "image",
+      "category": "image",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    },
+    {
+      "name": "ID Photo Generator",
+      "slug": "id-photo-generator",
+      "type": "image",
+      "category": "image",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    },
+    {
+      "name": "Primus Avatar",
+      "slug": "avatar-creator",
+      "type": "image",
+      "category": "avatar",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    },
+    {
+      "name": "Avatar Generator",
+      "slug": "avatar-generator",
+      "type": "image",
+      "category": "avatar",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    },
+    {
+      "name": "Portrait Studio",
+      "slug": "portrait-studio",
+      "type": "text",
+      "category": "avatar",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Talking Photo",
+      "slug": "talking-photo",
+      "type": "image",
+      "category": "video",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    },
+    {
+      "name": "Virtual Try On",
+      "slug": "virtual-tryon",
+      "type": "image",
+      "category": "image",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    },
+    {
+      "name": "Vector Graphics",
+      "slug": "vector-graphics",
+      "type": "image",
+      "category": "image",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    },
+    {
+      "name": "Image Creative Station",
+      "slug": "image-creative-station",
+      "type": "image",
+      "category": "image",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    },
+    {
+      "name": "Image Arena",
+      "slug": "image-arena",
+      "type": "image",
+      "category": "image",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    },
+    {
+      "name": "Lora Style Creative Hub",
+      "slug": "lora-creative-hub",
+      "type": "image",
+      "category": "image",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    },
+    {
+      "name": "Card Generation",
+      "slug": "card-generation",
+      "type": "image",
+      "category": "image",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    },
+    {
+      "name": "Red Pocket Cover",
+      "slug": "red-pocket-cover",
+      "type": "image",
+      "category": "image",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    },
+    {
+      "name": "Primus Video",
+      "slug": "video-generator",
+      "type": "video",
+      "category": "video",
+      "models": [
+        "zeroscope-v2",
+        "modelscope",
+        "animatediff"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic"
+        ],
+        "duration": [
+          "5s",
+          "10s",
+          "15s",
+          "30s"
+        ],
+        "resolution": [
+          "720p",
+          "1080p",
+          "4K"
+        ]
+      },
+      "total_permutations": 144,
+      "api_endpoint": "/api/generate/video"
+    },
+    {
+      "name": "Real-time Video Translation",
+      "slug": "video-translation",
+      "type": "video",
+      "category": "video",
+      "models": [
+        "zeroscope-v2",
+        "modelscope",
+        "animatediff"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic"
+        ],
+        "duration": [
+          "5s",
+          "10s",
+          "15s",
+          "30s"
+        ],
+        "resolution": [
+          "720p",
+          "1080p",
+          "4K"
+        ]
+      },
+      "total_permutations": 144,
+      "api_endpoint": "/api/generate/video"
+    },
+    {
+      "name": "Video Summarizer",
+      "slug": "video-summarizer",
+      "type": "video",
+      "category": "video",
+      "models": [
+        "zeroscope-v2",
+        "modelscope",
+        "animatediff"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic"
+        ],
+        "duration": [
+          "5s",
+          "10s",
+          "15s",
+          "30s"
+        ],
+        "resolution": [
+          "720p",
+          "1080p",
+          "4K"
+        ]
+      },
+      "total_permutations": 144,
+      "api_endpoint": "/api/generate/video"
+    },
+    {
+      "name": "Video Deep Translation",
+      "slug": "video-deep-translation",
+      "type": "video",
+      "category": "video",
+      "models": [
+        "zeroscope-v2",
+        "modelscope",
+        "animatediff"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic"
+        ],
+        "duration": [
+          "5s",
+          "10s",
+          "15s",
+          "30s"
+        ],
+        "resolution": [
+          "720p",
+          "1080p",
+          "4K"
+        ]
+      },
+      "total_permutations": 144,
+      "api_endpoint": "/api/generate/video"
+    },
+    {
+      "name": "Video Creation Hub",
+      "slug": "video-creation-hub",
+      "type": "video",
+      "category": "video",
+      "models": [
+        "zeroscope-v2",
+        "modelscope",
+        "animatediff"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic"
+        ],
+        "duration": [
+          "5s",
+          "10s",
+          "15s",
+          "30s"
+        ],
+        "resolution": [
+          "720p",
+          "1080p",
+          "4K"
+        ]
+      },
+      "total_permutations": 144,
+      "api_endpoint": "/api/generate/video"
+    },
+    {
+      "name": "Video Arena",
+      "slug": "video-arena",
+      "type": "video",
+      "category": "video",
+      "models": [
+        "zeroscope-v2",
+        "modelscope",
+        "animatediff"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic"
+        ],
+        "duration": [
+          "5s",
+          "10s",
+          "15s",
+          "30s"
+        ],
+        "resolution": [
+          "720p",
+          "1080p",
+          "4K"
+        ]
+      },
+      "total_permutations": 144,
+      "api_endpoint": "/api/generate/video"
+    },
+    {
+      "name": "Primus Voice",
+      "slug": "voice-generator",
+      "type": "audio",
+      "category": "voice",
+      "models": [
+        "mms-tts",
+        "speecht5",
+        "bark"
+      ],
+      "options": {
+        "format": [
+          "wav",
+          "mp3",
+          "ogg"
+        ]
+      },
+      "total_permutations": 9,
+      "api_endpoint": "/api/generate/voice"
+    },
+    {
+      "name": "Voice Call",
+      "slug": "voice-call",
+      "type": "audio",
+      "category": "voice",
+      "models": [
+        "mms-tts",
+        "speecht5",
+        "bark"
+      ],
+      "options": {
+        "format": [
+          "wav",
+          "mp3",
+          "ogg"
+        ]
+      },
+      "total_permutations": 9,
+      "api_endpoint": "/api/generate/voice"
+    },
+    {
+      "name": "Podcast Generator",
+      "slug": "podcast-generator",
+      "type": "audio",
+      "category": "voice",
+      "models": [
+        "mms-tts",
+        "speecht5",
+        "bark"
+      ],
+      "options": {
+        "format": [
+          "wav",
+          "mp3",
+          "ogg"
+        ]
+      },
+      "total_permutations": 9,
+      "api_endpoint": "/api/generate/voice"
+    },
+    {
+      "name": "Voice Arena",
+      "slug": "voice-arena",
+      "type": "audio",
+      "category": "voice",
+      "models": [
+        "mms-tts",
+        "speecht5",
+        "bark"
+      ],
+      "options": {
+        "format": [
+          "wav",
+          "mp3",
+          "ogg"
+        ]
+      },
+      "total_permutations": 9,
+      "api_endpoint": "/api/generate/voice"
+    },
+    {
+      "name": "Primus Docs",
+      "slug": "document-editor",
+      "type": "text",
+      "category": "document",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "PDF Toolbox",
+      "slug": "pdf-toolbox",
+      "type": "text",
+      "category": "document",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Web Page Generator",
+      "slug": "webpage-generator",
+      "type": "text",
+      "category": "other",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Web Page Generator 2.0",
+      "slug": "webpage-generator-2",
+      "type": "text",
+      "category": "other",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Deploy Web Pages",
+      "slug": "deploy-webpages",
+      "type": "text",
+      "category": "other",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Whiteboard",
+      "slug": "whiteboard",
+      "type": "text",
+      "category": "other",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Music Production",
+      "slug": "music-production",
+      "type": "audio",
+      "category": "voice",
+      "models": [
+        "mms-tts",
+        "speecht5",
+        "bark"
+      ],
+      "options": {
+        "format": [
+          "wav",
+          "mp3",
+          "ogg"
+        ]
+      },
+      "total_permutations": 9,
+      "api_endpoint": "/api/generate/voice"
+    },
+    {
+      "name": "Primus Code",
+      "slug": "code-assistant",
+      "type": "text",
+      "category": "coding",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Code Arena",
+      "slug": "code-arena",
+      "type": "text",
+      "category": "coding",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Code Sandbox",
+      "slug": "code-sandbox",
+      "type": "text",
+      "category": "coding",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Primus Analytics",
+      "slug": "data-analyzer",
+      "type": "text",
+      "category": "analytics",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Model Judge",
+      "slug": "model-judge",
+      "type": "text",
+      "category": "analytics",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "Primus Slides",
+      "slug": "presentation-maker",
+      "type": "text",
+      "category": "document",
+      "models": [
+        "llama3.2:latest",
+        "llama3:latest",
+        "mistral:latest",
+        "deepseek-coder:6.7b",
+        "codellama:7b"
+      ],
+      "options": {
+        "temperature": [
+          0.1,
+          0.3,
+          0.7,
+          1
+        ],
+        "maxTokens": [
+          512,
+          1024,
+          2048,
+          4096
+        ]
+      },
+      "total_permutations": 80,
+      "api_endpoint": "/api/agents"
+    },
+    {
+      "name": "ComfyUI Toolbox",
+      "slug": "comfyui-toolbox",
+      "type": "image",
+      "category": "image",
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "runwayml/stable-diffusion-v1-5",
+        "stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "options": {
+        "style": [
+          "realistic",
+          "cinematic",
+          "anime",
+          "artistic",
+          "photographic",
+          "digital-art"
+        ],
+        "resolution": [
+          "512x512",
+          "768x768",
+          "1024x1024",
+          "1024x1536",
+          "1536x1024"
+        ]
+      },
+      "total_permutations": 90,
+      "api_endpoint": "/api/models/generate"
+    }
+  ],
+  "total_tools": 58,
+  "total_permutations": 4849
+}

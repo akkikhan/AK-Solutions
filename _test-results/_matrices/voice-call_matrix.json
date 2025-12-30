@@ -1,0 +1,79 @@
+{
+  "tool_name": "Voice Call",
+  "tool_slug": "voice-call",
+  "total_cases": 9,
+  "test_cases": [
+    {
+      "test_id": "AUDIO-0001-001",
+      "tool_name": "Voice Call",
+      "tool_slug": "voice-call",
+      "tool_type": "audio",
+      "model": "mms-tts",
+      "format": "wav"
+    },
+    {
+      "test_id": "AUDIO-0001-002",
+      "tool_name": "Voice Call",
+      "tool_slug": "voice-call",
+      "tool_type": "audio",
+      "model": "mms-tts",
+      "format": "mp3"
+    },
+    {
+      "test_id": "AUDIO-0001-003",
+      "tool_name": "Voice Call",
+      "tool_slug": "voice-call",
+      "tool_type": "audio",
+      "model": "mms-tts",
+      "format": "ogg"
+    },
+    {
+      "test_id": "AUDIO-0004-001",
+      "tool_name": "Voice Call",
+      "tool_slug": "voice-call",
+      "tool_type": "audio",
+      "model": "speecht5",
+      "format": "wav"
+    },
+    {
+      "test_id": "AUDIO-0004-002",
+      "tool_name": "Voice Call",
+      "tool_slug": "voice-call",
+      "tool_type": "audio",
+      "model": "speecht5",
+      "format": "mp3"
+    },
+    {
+      "test_id": "AUDIO-0004-003",
+      "tool_name": "Voice Call",
+      "tool_slug": "voice-call",
+      "tool_type": "audio",
+      "model": "speecht5",
+      "format": "ogg"
+    },
+    {
+      "test_id": "AUDIO-0007-001",
+      "tool_name": "Voice Call",
+      "tool_slug": "voice-call",
+      "tool_type": "audio",
+      "model": "bark",
+      "format": "wav"
+    },
+    {
+      "test_id": "AUDIO-0007-002",
+      "tool_name": "Voice Call",
+      "tool_slug": "voice-call",
+      "tool_type": "audio",
+      "model": "bark",
+      "format": "mp3"
+    },
+    {
+      "test_id": "AUDIO-0007-003",
+      "tool_name": "Voice Call",
+      "tool_slug": "voice-call",
+      "tool_type": "audio",
+      "model": "bark",
+      "format": "ogg"
+    }
+  ]
+}

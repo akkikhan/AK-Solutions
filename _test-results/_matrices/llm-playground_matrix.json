@@ -1,0 +1,727 @@
+{
+  "tool_name": "LLM Playground",
+  "tool_slug": "llm-playground",
+  "total_cases": 80,
+  "test_cases": [
+    {
+      "test_id": "TEXT-0001-001",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3.2:latest",
+      "temperature": 0.1,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0001-002",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3.2:latest",
+      "temperature": 0.1,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0001-003",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3.2:latest",
+      "temperature": 0.1,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0001-004",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3.2:latest",
+      "temperature": 0.1,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0001-005",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3.2:latest",
+      "temperature": 0.3,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0001-006",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3.2:latest",
+      "temperature": 0.3,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0001-007",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3.2:latest",
+      "temperature": 0.3,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0001-008",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3.2:latest",
+      "temperature": 0.3,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0001-009",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3.2:latest",
+      "temperature": 0.7,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0001-010",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3.2:latest",
+      "temperature": 0.7,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0001-011",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3.2:latest",
+      "temperature": 0.7,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0001-012",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3.2:latest",
+      "temperature": 0.7,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0001-013",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3.2:latest",
+      "temperature": 1,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0001-014",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3.2:latest",
+      "temperature": 1,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0001-015",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3.2:latest",
+      "temperature": 1,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0001-016",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3.2:latest",
+      "temperature": 1,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0017-001",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3:latest",
+      "temperature": 0.1,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0017-002",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3:latest",
+      "temperature": 0.1,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0017-003",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3:latest",
+      "temperature": 0.1,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0017-004",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3:latest",
+      "temperature": 0.1,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0017-005",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3:latest",
+      "temperature": 0.3,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0017-006",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3:latest",
+      "temperature": 0.3,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0017-007",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3:latest",
+      "temperature": 0.3,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0017-008",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3:latest",
+      "temperature": 0.3,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0017-009",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3:latest",
+      "temperature": 0.7,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0017-010",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3:latest",
+      "temperature": 0.7,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0017-011",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3:latest",
+      "temperature": 0.7,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0017-012",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3:latest",
+      "temperature": 0.7,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0017-013",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3:latest",
+      "temperature": 1,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0017-014",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3:latest",
+      "temperature": 1,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0017-015",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3:latest",
+      "temperature": 1,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0017-016",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "llama3:latest",
+      "temperature": 1,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0033-001",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "mistral:latest",
+      "temperature": 0.1,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0033-002",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "mistral:latest",
+      "temperature": 0.1,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0033-003",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "mistral:latest",
+      "temperature": 0.1,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0033-004",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "mistral:latest",
+      "temperature": 0.1,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0033-005",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "mistral:latest",
+      "temperature": 0.3,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0033-006",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "mistral:latest",
+      "temperature": 0.3,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0033-007",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "mistral:latest",
+      "temperature": 0.3,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0033-008",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "mistral:latest",
+      "temperature": 0.3,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0033-009",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "mistral:latest",
+      "temperature": 0.7,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0033-010",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "mistral:latest",
+      "temperature": 0.7,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0033-011",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "mistral:latest",
+      "temperature": 0.7,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0033-012",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "mistral:latest",
+      "temperature": 0.7,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0033-013",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "mistral:latest",
+      "temperature": 1,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0033-014",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "mistral:latest",
+      "temperature": 1,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0033-015",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "mistral:latest",
+      "temperature": 1,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0033-016",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "mistral:latest",
+      "temperature": 1,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0049-001",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "deepseek-coder:6.7b",
+      "temperature": 0.1,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0049-002",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "deepseek-coder:6.7b",
+      "temperature": 0.1,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0049-003",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "deepseek-coder:6.7b",
+      "temperature": 0.1,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0049-004",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "deepseek-coder:6.7b",
+      "temperature": 0.1,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0049-005",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "deepseek-coder:6.7b",
+      "temperature": 0.3,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0049-006",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "deepseek-coder:6.7b",
+      "temperature": 0.3,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0049-007",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "deepseek-coder:6.7b",
+      "temperature": 0.3,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0049-008",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "deepseek-coder:6.7b",
+      "temperature": 0.3,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0049-009",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "deepseek-coder:6.7b",
+      "temperature": 0.7,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0049-010",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "deepseek-coder:6.7b",
+      "temperature": 0.7,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0049-011",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "deepseek-coder:6.7b",
+      "temperature": 0.7,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0049-012",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "deepseek-coder:6.7b",
+      "temperature": 0.7,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0049-013",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "deepseek-coder:6.7b",
+      "temperature": 1,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0049-014",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "deepseek-coder:6.7b",
+      "temperature": 1,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0049-015",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "deepseek-coder:6.7b",
+      "temperature": 1,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0049-016",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "deepseek-coder:6.7b",
+      "temperature": 1,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0065-001",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "codellama:7b",
+      "temperature": 0.1,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0065-002",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "codellama:7b",
+      "temperature": 0.1,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0065-003",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "codellama:7b",
+      "temperature": 0.1,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0065-004",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "codellama:7b",
+      "temperature": 0.1,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0065-005",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "codellama:7b",
+      "temperature": 0.3,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0065-006",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "codellama:7b",
+      "temperature": 0.3,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0065-007",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "codellama:7b",
+      "temperature": 0.3,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0065-008",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "codellama:7b",
+      "temperature": 0.3,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0065-009",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "codellama:7b",
+      "temperature": 0.7,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0065-010",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "codellama:7b",
+      "temperature": 0.7,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0065-011",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "codellama:7b",
+      "temperature": 0.7,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0065-012",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "codellama:7b",
+      "temperature": 0.7,
+      "maxTokens": 4096
+    },
+    {
+      "test_id": "TEXT-0065-013",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "codellama:7b",
+      "temperature": 1,
+      "maxTokens": 512
+    },
+    {
+      "test_id": "TEXT-0065-014",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "codellama:7b",
+      "temperature": 1,
+      "maxTokens": 1024
+    },
+    {
+      "test_id": "TEXT-0065-015",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "codellama:7b",
+      "temperature": 1,
+      "maxTokens": 2048
+    },
+    {
+      "test_id": "TEXT-0065-016",
+      "tool_name": "LLM Playground",
+      "tool_slug": "llm-playground",
+      "tool_type": "text",
+      "model": "codellama:7b",
+      "temperature": 1,
+      "maxTokens": 4096
+    }
+  ]
+}

@@ -1,0 +1,1447 @@
+{
+  "tool_name": "Primus Video",
+  "tool_slug": "video-generator",
+  "total_cases": 144,
+  "test_cases": [
+    {
+      "test_id": "VIDEO-0001-001",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "realistic",
+      "duration": "5s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0001-002",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "realistic",
+      "duration": "5s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0001-003",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "realistic",
+      "duration": "5s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0001-004",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "realistic",
+      "duration": "10s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0001-005",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "realistic",
+      "duration": "10s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0001-006",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "realistic",
+      "duration": "10s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0001-007",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "realistic",
+      "duration": "15s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0001-008",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "realistic",
+      "duration": "15s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0001-009",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "realistic",
+      "duration": "15s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0001-010",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "realistic",
+      "duration": "30s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0001-011",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "realistic",
+      "duration": "30s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0001-012",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "realistic",
+      "duration": "30s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0001-013",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "cinematic",
+      "duration": "5s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0001-014",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "cinematic",
+      "duration": "5s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0001-015",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "cinematic",
+      "duration": "5s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0001-016",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "cinematic",
+      "duration": "10s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0001-017",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "cinematic",
+      "duration": "10s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0001-018",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "cinematic",
+      "duration": "10s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0001-019",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "cinematic",
+      "duration": "15s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0001-020",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "cinematic",
+      "duration": "15s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0001-021",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "cinematic",
+      "duration": "15s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0001-022",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "cinematic",
+      "duration": "30s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0001-023",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "cinematic",
+      "duration": "30s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0001-024",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "cinematic",
+      "duration": "30s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0001-025",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "anime",
+      "duration": "5s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0001-026",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "anime",
+      "duration": "5s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0001-027",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "anime",
+      "duration": "5s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0001-028",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "anime",
+      "duration": "10s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0001-029",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "anime",
+      "duration": "10s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0001-030",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "anime",
+      "duration": "10s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0001-031",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "anime",
+      "duration": "15s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0001-032",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "anime",
+      "duration": "15s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0001-033",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "anime",
+      "duration": "15s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0001-034",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "anime",
+      "duration": "30s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0001-035",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "anime",
+      "duration": "30s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0001-036",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "anime",
+      "duration": "30s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0001-037",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "artistic",
+      "duration": "5s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0001-038",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "artistic",
+      "duration": "5s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0001-039",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "artistic",
+      "duration": "5s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0001-040",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "artistic",
+      "duration": "10s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0001-041",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "artistic",
+      "duration": "10s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0001-042",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "artistic",
+      "duration": "10s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0001-043",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "artistic",
+      "duration": "15s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0001-044",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "artistic",
+      "duration": "15s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0001-045",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "artistic",
+      "duration": "15s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0001-046",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "artistic",
+      "duration": "30s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0001-047",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "artistic",
+      "duration": "30s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0001-048",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "zeroscope-v2",
+      "style": "artistic",
+      "duration": "30s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0049-001",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "realistic",
+      "duration": "5s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0049-002",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "realistic",
+      "duration": "5s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0049-003",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "realistic",
+      "duration": "5s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0049-004",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "realistic",
+      "duration": "10s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0049-005",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "realistic",
+      "duration": "10s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0049-006",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "realistic",
+      "duration": "10s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0049-007",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "realistic",
+      "duration": "15s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0049-008",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "realistic",
+      "duration": "15s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0049-009",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "realistic",
+      "duration": "15s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0049-010",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "realistic",
+      "duration": "30s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0049-011",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "realistic",
+      "duration": "30s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0049-012",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "realistic",
+      "duration": "30s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0049-013",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "cinematic",
+      "duration": "5s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0049-014",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "cinematic",
+      "duration": "5s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0049-015",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "cinematic",
+      "duration": "5s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0049-016",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "cinematic",
+      "duration": "10s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0049-017",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "cinematic",
+      "duration": "10s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0049-018",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "cinematic",
+      "duration": "10s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0049-019",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "cinematic",
+      "duration": "15s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0049-020",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "cinematic",
+      "duration": "15s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0049-021",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "cinematic",
+      "duration": "15s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0049-022",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "cinematic",
+      "duration": "30s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0049-023",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "cinematic",
+      "duration": "30s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0049-024",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "cinematic",
+      "duration": "30s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0049-025",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "anime",
+      "duration": "5s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0049-026",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "anime",
+      "duration": "5s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0049-027",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "anime",
+      "duration": "5s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0049-028",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "anime",
+      "duration": "10s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0049-029",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "anime",
+      "duration": "10s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0049-030",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "anime",
+      "duration": "10s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0049-031",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "anime",
+      "duration": "15s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0049-032",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "anime",
+      "duration": "15s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0049-033",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "anime",
+      "duration": "15s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0049-034",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "anime",
+      "duration": "30s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0049-035",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "anime",
+      "duration": "30s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0049-036",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "anime",
+      "duration": "30s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0049-037",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "artistic",
+      "duration": "5s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0049-038",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "artistic",
+      "duration": "5s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0049-039",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "artistic",
+      "duration": "5s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0049-040",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "artistic",
+      "duration": "10s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0049-041",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "artistic",
+      "duration": "10s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0049-042",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "artistic",
+      "duration": "10s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0049-043",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "artistic",
+      "duration": "15s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0049-044",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "artistic",
+      "duration": "15s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0049-045",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "artistic",
+      "duration": "15s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0049-046",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "artistic",
+      "duration": "30s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0049-047",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "artistic",
+      "duration": "30s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0049-048",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "modelscope",
+      "style": "artistic",
+      "duration": "30s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0097-001",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "realistic",
+      "duration": "5s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0097-002",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "realistic",
+      "duration": "5s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0097-003",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "realistic",
+      "duration": "5s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0097-004",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "realistic",
+      "duration": "10s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0097-005",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "realistic",
+      "duration": "10s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0097-006",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "realistic",
+      "duration": "10s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0097-007",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "realistic",
+      "duration": "15s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0097-008",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "realistic",
+      "duration": "15s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0097-009",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "realistic",
+      "duration": "15s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0097-010",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "realistic",
+      "duration": "30s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0097-011",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "realistic",
+      "duration": "30s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0097-012",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "realistic",
+      "duration": "30s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0097-013",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "cinematic",
+      "duration": "5s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0097-014",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "cinematic",
+      "duration": "5s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0097-015",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "cinematic",
+      "duration": "5s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0097-016",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "cinematic",
+      "duration": "10s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0097-017",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "cinematic",
+      "duration": "10s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0097-018",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "cinematic",
+      "duration": "10s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0097-019",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "cinematic",
+      "duration": "15s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0097-020",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "cinematic",
+      "duration": "15s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0097-021",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "cinematic",
+      "duration": "15s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0097-022",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "cinematic",
+      "duration": "30s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0097-023",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "cinematic",
+      "duration": "30s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0097-024",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "cinematic",
+      "duration": "30s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0097-025",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "anime",
+      "duration": "5s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0097-026",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "anime",
+      "duration": "5s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0097-027",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "anime",
+      "duration": "5s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0097-028",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "anime",
+      "duration": "10s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0097-029",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "anime",
+      "duration": "10s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0097-030",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "anime",
+      "duration": "10s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0097-031",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "anime",
+      "duration": "15s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0097-032",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "anime",
+      "duration": "15s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0097-033",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "anime",
+      "duration": "15s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0097-034",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "anime",
+      "duration": "30s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0097-035",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "anime",
+      "duration": "30s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0097-036",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "anime",
+      "duration": "30s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0097-037",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "artistic",
+      "duration": "5s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0097-038",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "artistic",
+      "duration": "5s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0097-039",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "artistic",
+      "duration": "5s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0097-040",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "artistic",
+      "duration": "10s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0097-041",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "artistic",
+      "duration": "10s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0097-042",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "artistic",
+      "duration": "10s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0097-043",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "artistic",
+      "duration": "15s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0097-044",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "artistic",
+      "duration": "15s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0097-045",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "artistic",
+      "duration": "15s",
+      "resolution": "4K"
+    },
+    {
+      "test_id": "VIDEO-0097-046",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "artistic",
+      "duration": "30s",
+      "resolution": "720p"
+    },
+    {
+      "test_id": "VIDEO-0097-047",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "artistic",
+      "duration": "30s",
+      "resolution": "1080p"
+    },
+    {
+      "test_id": "VIDEO-0097-048",
+      "tool_name": "Primus Video",
+      "tool_slug": "video-generator",
+      "tool_type": "video",
+      "model": "animatediff",
+      "style": "artistic",
+      "duration": "30s",
+      "resolution": "4K"
+    }
+  ]
+}
