@@ -1,0 +1,15 @@
+{
+  "9a00dc57-51e0-4f54-bb4d-185b80cb1a92": {
+    "id": "9a00dc57-51e0-4f54-bb4d-185b80cb1a92",
+    "userId": "test-user-123",
+    "filename": "9a00dc57-51e0-4f54-bb4d-185b80cb1a92.png",
+    "originalName": "test-image.png",
+    "mimeType": "image/png",
+    "size": 70,
+    "path": "C:\\Users\\Akki\\primus-solution\\primus-ai-platform\\public\\uploads\\test-user-123\\9a00dc57-51e0-4f54-bb4d-185b80cb1a92.png",
+    "url": "/uploads/test-user-123/9a00dc57-51e0-4f54-bb4d-185b80cb1a92.png",
+    "toolId": "image-generator",
+    "createdAt": "2025-12-30T03:17:26.746Z",
+    "expiresAt": "2026-01-29T03:17:26.706Z"
+  }
+}
