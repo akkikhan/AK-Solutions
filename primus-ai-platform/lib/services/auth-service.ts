@@ -1,328 +1,621 @@
-// Auth Service Abstraction
-// Provides a unified interface for authentication - currently mock, will be Azure AD later
+// Authentication Service Abstraction
+// Supports multiple auth providers: Azure AD, Google OAuth, Local, Mock
 
-import { User } from '@/lib/types';
+import { User } from '../types';
 
-// Auth Types
-export interface AuthCredentials {
-  email: string;
-  password: string;
-}
+export type AuthProvider = 'azure-ad' | 'google' | 'local' | 'mock';
 
-export interface RegisterData extends AuthCredentials {
-  name: string;
+export interface AuthConfig {
+  provider: AuthProvider;
+  clientId?: string;
+  tenantId?: string;
+  redirectUri?: string;
+  scopes?: string[];
 }
 
 export interface AuthResult {
   success: boolean;
   user?: User;
-  error?: string;
-  errorCode?: AuthErrorCode;
-}
-
-export type AuthErrorCode = 
-  | 'INVALID_CREDENTIALS'
-  | 'USER_NOT_FOUND'
-  | 'EMAIL_ALREADY_EXISTS'
-  | 'WEAK_PASSWORD'
-  | 'NETWORK_ERROR'
-  | 'SERVER_ERROR'
-  | 'SESSION_EXPIRED'
-  | 'UNAUTHORIZED'
-  | 'VALIDATION_ERROR';
-
-export interface Session {
-  userId: string;
-  email: string;
-  expiresAt: Date;
+  token?: string;
   refreshToken?: string;
+  expiresAt?: Date;
+  error?: string;
+  provider: AuthProvider;
 }
 
-export interface AuthProvider {
-  name: 'mock' | 'azure-ad' | 'auth0';
-  login(credentials: AuthCredentials): Promise<AuthResult>;
-  register(data: RegisterData): Promise<AuthResult>;
-  logout(): Promise<void>;
-  refreshSession(): Promise<AuthResult>;
-  getCurrentUser(): Promise<User | null>;
-  isSessionValid(): boolean;
+export interface TokenPayload {
+  sub: string;
+  email: string;
+  name: string;
+  roles?: string[];
+  exp: number;
+  iat: number;
 }
 
-// Mock Auth Provider (for development)
-class MockAuthProvider implements AuthProvider {
-  name: 'mock' = 'mock';
-  private sessionKey = 'primus-mock-session';
-  private sessionDuration = 24 * 60 * 60 * 1000; // 24 hours
+// Azure AD Configuration
+const azureConfig = {
+  clientId: process.env.AZURE_AD_CLIENT_ID || '',
+  tenantId: process.env.AZURE_AD_TENANT_ID || '',
+  clientSecret: process.env.AZURE_AD_CLIENT_SECRET || '',
+  redirectUri: process.env.AZURE_AD_REDIRECT_URI || 'http://localhost:3000/api/auth/callback/azure',
+  scopes: ['openid', 'profile', 'email', 'User.Read'],
+};
+
+// Google OAuth Configuration
+const googleConfig = {
+  clientId: process.env.GOOGLE_CLIENT_ID || '',
+  clientSecret: process.env.GOOGLE_CLIENT_SECRET || '',
+  redirectUri: process.env.GOOGLE_REDIRECT_URI || 'http://localhost:3000/api/auth/callback/google',
+  scopes: ['openid', 'profile', 'email'],
+};
+
+// Provider Interface
+interface AuthProviderService {
+  name: AuthProvider;
+  isConfigured(): boolean;
+  getAuthUrl(state?: string): string;
+  exchangeCode(code: string): Promise<AuthResult>;
+  validateToken(token: string): Promise<TokenPayload | null>;
+  refreshToken(refreshToken: string): Promise<AuthResult>;
+  logout(userId: string): Promise<void>;
+}
+
+// Azure AD Provider
+class AzureADProvider implements AuthProviderService {
+  name: AuthProvider = 'azure-ad';
   
-  async login(credentials: AuthCredentials): Promise<AuthResult> {
-    // Validate input
-    if (!credentials.email || !credentials.password) {
-      return {
-        success: false,
-        error: 'Email and password are required',
-        errorCode: 'VALIDATION_ERROR',
-      };
-    }
-    
-    if (!this.isValidEmail(credentials.email)) {
-      return {
-        success: false,
-        error: 'Please enter a valid email address',
-        errorCode: 'VALIDATION_ERROR',
-      };
-    }
-    
-    try {
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(credentials),
-      });
-      
-      const data = await response.json();
-      
-      if (data.success && data.user) {
-        // Store session info
-        this.setSession({
-          userId: data.user.id,
-          email: data.user.email,
-          expiresAt: new Date(Date.now() + this.sessionDuration),
-        });
-        
-        return {
-          success: true,
-          user: data.user,
-        };
-      }
-      
-      return {
-        success: false,
-        error: data.error || 'Invalid email or password',
-        errorCode: response.status === 401 ? 'INVALID_CREDENTIALS' : 'SERVER_ERROR',
-      };
-    } catch (error) {
-      console.error('Login error:', error);
-      return {
-        success: false,
-        error: 'Unable to connect. Please check your internet connection.',
-        errorCode: 'NETWORK_ERROR',
-      };
-    }
+  isConfigured(): boolean {
+    return !!(azureConfig.clientId && azureConfig.tenantId && azureConfig.clientSecret);
   }
   
-  async register(data: RegisterData): Promise<AuthResult> {
-    // Validate input
-    if (!data.email || !data.password || !data.name) {
-      return {
-        success: false,
-        error: 'All fields are required',
-        errorCode: 'VALIDATION_ERROR',
-      };
-    }
-    
-    if (!this.isValidEmail(data.email)) {
-      return {
-        success: false,
-        error: 'Please enter a valid email address',
-        errorCode: 'VALIDATION_ERROR',
-      };
-    }
-    
-    if (data.password.length < 6) {
-      return {
-        success: false,
-        error: 'Password must be at least 6 characters',
-        errorCode: 'WEAK_PASSWORD',
-      };
-    }
-    
-    if (data.name.trim().length < 2) {
-      return {
-        success: false,
-        error: 'Name must be at least 2 characters',
-        errorCode: 'VALIDATION_ERROR',
-      };
-    }
-    
-    try {
-      const response = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      
-      const result = await response.json();
-      
-      if (result.success && result.user) {
-        this.setSession({
-          userId: result.user.id,
-          email: result.user.email,
-          expiresAt: new Date(Date.now() + this.sessionDuration),
-        });
-        
-        return {
-          success: true,
-          user: result.user,
-        };
-      }
-      
-      return {
-        success: false,
-        error: result.error || 'Registration failed',
-        errorCode: response.status === 409 ? 'EMAIL_ALREADY_EXISTS' : 'SERVER_ERROR',
-      };
-    } catch (error) {
-      console.error('Registration error:', error);
-      return {
-        success: false,
-        error: 'Unable to connect. Please check your internet connection.',
-        errorCode: 'NETWORK_ERROR',
-      };
-    }
-  }
-  
-  async logout(): Promise<void> {
-    this.clearSession();
-    // In real auth, we'd also invalidate the token on the server
-  }
-  
-  async refreshSession(): Promise<AuthResult> {
-    const session = this.getSession();
-    if (!session) {
-      return {
-        success: false,
-        error: 'No active session',
-        errorCode: 'SESSION_EXPIRED',
-      };
-    }
-    
-    // For mock, just extend the session
-    this.setSession({
-      ...session,
-      expiresAt: new Date(Date.now() + this.sessionDuration),
+  getAuthUrl(state?: string): string {
+    const params = new URLSearchParams({
+      client_id: azureConfig.clientId,
+      response_type: 'code',
+      redirect_uri: azureConfig.redirectUri,
+      scope: azureConfig.scopes.join(' '),
+      response_mode: 'query',
+      state: state || crypto.randomUUID(),
     });
     
-    // Fetch current user data
-    return this.getCurrentUserResult();
+    return `https://login.microsoftonline.com/${azureConfig.tenantId}/oauth2/v2.0/authorize?${params}`;
   }
   
-  async getCurrentUser(): Promise<User | null> {
-    const result = await this.getCurrentUserResult();
-    return result.user || null;
-  }
-  
-  private async getCurrentUserResult(): Promise<AuthResult> {
-    const session = this.getSession();
-    if (!session || !this.isSessionValid()) {
-      return {
-        success: false,
-        error: 'Session expired',
-        errorCode: 'SESSION_EXPIRED',
-      };
+  async exchangeCode(code: string): Promise<AuthResult> {
+    if (!this.isConfigured()) {
+      return { success: false, error: 'Azure AD not configured', provider: this.name };
     }
     
     try {
-      const response = await fetch('/api/auth/me');
-      if (response.ok) {
-        const data = await response.json();
-        if (data.user) {
-          return { success: true, user: data.user };
+      const tokenResponse = await fetch(
+        `https://login.microsoftonline.com/${azureConfig.tenantId}/oauth2/v2.0/token`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({
+            client_id: azureConfig.clientId,
+            client_secret: azureConfig.clientSecret,
+            code,
+            redirect_uri: azureConfig.redirectUri,
+            grant_type: 'authorization_code',
+            scope: azureConfig.scopes.join(' '),
+          }),
         }
+      );
+      
+      if (!tokenResponse.ok) {
+        return { success: false, error: 'Token exchange failed', provider: this.name };
       }
+      
+      const tokens = await tokenResponse.json();
+      
+      // Get user info from Microsoft Graph
+      const userResponse = await fetch('https://graph.microsoft.com/v1.0/me', {
+        headers: { Authorization: `Bearer ${tokens.access_token}` },
+      });
+      
+      if (!userResponse.ok) {
+        return { success: false, error: 'Failed to get user info', provider: this.name };
+      }
+      
+      const azureUser = await userResponse.json();
+      
+      const user: User = {
+        id: azureUser.id,
+        email: azureUser.mail || azureUser.userPrincipalName,
+        name: azureUser.displayName,
+        avatar: undefined,
+        credits: 1000, // Default credits for new users
+        plan: 'free',
+        createdAt: new Date(),
+        lastLogin: new Date(),
+      };
+      
       return {
-        success: false,
-        error: 'Failed to get user',
-        errorCode: 'UNAUTHORIZED',
+        success: true,
+        user,
+        token: tokens.access_token,
+        refreshToken: tokens.refresh_token,
+        expiresAt: new Date(Date.now() + tokens.expires_in * 1000),
+        provider: this.name,
       };
     } catch (error) {
-      return {
-        success: false,
-        error: 'Network error',
-        errorCode: 'NETWORK_ERROR',
+      return { 
+        success: false, 
+        error: error instanceof Error ? error.message : 'Authentication failed',
+        provider: this.name 
       };
     }
   }
   
-  isSessionValid(): boolean {
-    const session = this.getSession();
-    if (!session) return false;
-    return new Date(session.expiresAt) > new Date();
-  }
-  
-  private getSession(): Session | null {
-    if (typeof window === 'undefined') return null;
-    const stored = localStorage.getItem(this.sessionKey);
-    if (!stored) return null;
+  async validateToken(token: string): Promise<TokenPayload | null> {
+    // In production, would validate with Azure AD
+    // For now, decode and check expiry
     try {
-      return JSON.parse(stored);
+      const parts = token.split('.');
+      if (parts.length !== 3) return null;
+      
+      const payload = JSON.parse(Buffer.from(parts[1], 'base64').toString());
+      if (payload.exp * 1000 < Date.now()) return null;
+      
+      return payload as TokenPayload;
     } catch {
       return null;
     }
   }
   
-  private setSession(session: Session): void {
-    if (typeof window === 'undefined') return;
-    localStorage.setItem(this.sessionKey, JSON.stringify(session));
+  async refreshToken(refreshToken: string): Promise<AuthResult> {
+    if (!this.isConfigured()) {
+      return { success: false, error: 'Azure AD not configured', provider: this.name };
+    }
+    
+    try {
+      const response = await fetch(
+        `https://login.microsoftonline.com/${azureConfig.tenantId}/oauth2/v2.0/token`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({
+            client_id: azureConfig.clientId,
+            client_secret: azureConfig.clientSecret,
+            refresh_token: refreshToken,
+            grant_type: 'refresh_token',
+            scope: azureConfig.scopes.join(' '),
+          }),
+        }
+      );
+      
+      if (!response.ok) {
+        return { success: false, error: 'Token refresh failed', provider: this.name };
+      }
+      
+      const tokens = await response.json();
+      return {
+        success: true,
+        token: tokens.access_token,
+        refreshToken: tokens.refresh_token,
+        expiresAt: new Date(Date.now() + tokens.expires_in * 1000),
+        provider: this.name,
+      };
+    } catch (error) {
+      return { success: false, error: 'Token refresh failed', provider: this.name };
+    }
   }
   
-  private clearSession(): void {
-    if (typeof window === 'undefined') return;
-    localStorage.removeItem(this.sessionKey);
-  }
-  
-  private isValidEmail(email: string): boolean {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
+  async logout(userId: string): Promise<void> {
+    // Azure AD logout is handled client-side
+    console.log(`User ${userId} logged out from Azure AD`);
   }
 }
 
-// Auth Service Factory
-class AuthServiceFactory {
-  private static instance: AuthProvider | null = null;
+// Google OAuth Provider
+class GoogleOAuthProvider implements AuthProviderService {
+  name: AuthProvider = 'google';
   
-  static getProvider(): AuthProvider {
-    if (!this.instance) {
-      // Check which auth provider to use
-      const authType = process.env.NEXT_PUBLIC_AUTH_PROVIDER || 'mock';
-      
-      switch (authType) {
-        case 'azure-ad':
-          // Will be implemented in Phase 1.4
-          console.log('Azure AD auth not yet implemented, using mock');
-          this.instance = new MockAuthProvider();
-          break;
-        case 'mock':
-        default:
-          this.instance = new MockAuthProvider();
-          break;
-      }
-    }
-    return this.instance;
+  isConfigured(): boolean {
+    return !!(googleConfig.clientId && googleConfig.clientSecret);
   }
   
-  static getProviderName(): string {
-    return this.getProvider().name;
+  getAuthUrl(state?: string): string {
+    const params = new URLSearchParams({
+      client_id: googleConfig.clientId,
+      redirect_uri: googleConfig.redirectUri,
+      response_type: 'code',
+      scope: googleConfig.scopes.join(' '),
+      access_type: 'offline',
+      state: state || crypto.randomUUID(),
+    });
+    
+    return `https://accounts.google.com/o/oauth2/v2/auth?${params}`;
+  }
+  
+  async exchangeCode(code: string): Promise<AuthResult> {
+    if (!this.isConfigured()) {
+      return { success: false, error: 'Google OAuth not configured', provider: this.name };
+    }
+    
+    try {
+      const tokenResponse = await fetch('https://oauth2.googleapis.com/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          client_id: googleConfig.clientId,
+          client_secret: googleConfig.clientSecret,
+          code,
+          redirect_uri: googleConfig.redirectUri,
+          grant_type: 'authorization_code',
+        }),
+      });
+      
+      if (!tokenResponse.ok) {
+        return { success: false, error: 'Token exchange failed', provider: this.name };
+      }
+      
+      const tokens = await tokenResponse.json();
+      
+      // Get user info from Google
+      const userResponse = await fetch('https://www.googleapis.com/oauth2/v2/userinfo', {
+        headers: { Authorization: `Bearer ${tokens.access_token}` },
+      });
+      
+      if (!userResponse.ok) {
+        return { success: false, error: 'Failed to get user info', provider: this.name };
+      }
+      
+      const googleUser = await userResponse.json();
+      
+      const user: User = {
+        id: googleUser.id,
+        email: googleUser.email,
+        name: googleUser.name,
+        avatar: googleUser.picture,
+        credits: 1000,
+        plan: 'free',
+        createdAt: new Date(),
+        lastLogin: new Date(),
+      };
+      
+      return {
+        success: true,
+        user,
+        token: tokens.access_token,
+        refreshToken: tokens.refresh_token,
+        expiresAt: new Date(Date.now() + tokens.expires_in * 1000),
+        provider: this.name,
+      };
+    } catch (error) {
+      return { 
+        success: false, 
+        error: error instanceof Error ? error.message : 'Authentication failed',
+        provider: this.name 
+      };
+    }
+  }
+  
+  async validateToken(token: string): Promise<TokenPayload | null> {
+    try {
+      const response = await fetch(`https://www.googleapis.com/oauth2/v3/tokeninfo?access_token=${token}`);
+      if (!response.ok) return null;
+      
+      const data = await response.json();
+      return {
+        sub: data.sub,
+        email: data.email,
+        name: data.email.split('@')[0],
+        exp: Math.floor(Date.now() / 1000) + parseInt(data.expires_in),
+        iat: Math.floor(Date.now() / 1000),
+      };
+    } catch {
+      return null;
+    }
+  }
+  
+  async refreshToken(refreshToken: string): Promise<AuthResult> {
+    if (!this.isConfigured()) {
+      return { success: false, error: 'Google OAuth not configured', provider: this.name };
+    }
+    
+    try {
+      const response = await fetch('https://oauth2.googleapis.com/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          client_id: googleConfig.clientId,
+          client_secret: googleConfig.clientSecret,
+          refresh_token: refreshToken,
+          grant_type: 'refresh_token',
+        }),
+      });
+      
+      if (!response.ok) {
+        return { success: false, error: 'Token refresh failed', provider: this.name };
+      }
+      
+      const tokens = await response.json();
+      return {
+        success: true,
+        token: tokens.access_token,
+        expiresAt: new Date(Date.now() + tokens.expires_in * 1000),
+        provider: this.name,
+      };
+    } catch (error) {
+      return { success: false, error: 'Token refresh failed', provider: this.name };
+    }
+  }
+  
+  async logout(userId: string): Promise<void> {
+    console.log(`User ${userId} logged out from Google`);
+  }
+}
+
+// Mock Provider (for development/testing)
+class MockAuthProvider implements AuthProviderService {
+  name: AuthProvider = 'mock';
+  private mockUsers: Map<string, User> = new Map();
+  private mockTokens: Map<string, { userId: string; expiresAt: Date }> = new Map();
+  
+  constructor() {
+    // Pre-populate with demo user
+    const demoUser: User = {
+      id: 'demo-user-id',
+      email: 'demo@primussolutions.ai',
+      name: 'Demo User',
+      avatar: '/images/avatars/demo-user.png',
+      credits: 5000,
+      plan: 'professional',
+      createdAt: new Date(),
+      lastLogin: new Date(),
+    };
+    this.mockUsers.set(demoUser.email, demoUser);
+  }
+  
+  isConfigured(): boolean {
+    return true; // Always available
+  }
+  
+  getAuthUrl(state?: string): string {
+    return `/login?provider=mock&state=${state || 'mock'}`;
+  }
+  
+  async exchangeCode(code: string): Promise<AuthResult> {
+    // For mock, code is the email
+    await new Promise(resolve => setTimeout(resolve, 200));
+    
+    let user = this.mockUsers.get(code);
+    
+    if (!user) {
+      // Create new user
+      user = {
+        id: `user-${Date.now()}`,
+        email: code,
+        name: code.split('@')[0],
+        credits: 100,
+        plan: 'free',
+        createdAt: new Date(),
+        lastLogin: new Date(),
+      };
+      this.mockUsers.set(code, user);
+    }
+    
+    const token = `mock-token-${Date.now()}-${Math.random().toString(36).substring(7)}`;
+    this.mockTokens.set(token, {
+      userId: user.id,
+      expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000), // 24 hours
+    });
+    
+    return {
+      success: true,
+      user,
+      token,
+      expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
+      provider: this.name,
+    };
+  }
+  
+  async validateToken(token: string): Promise<TokenPayload | null> {
+    const data = this.mockTokens.get(token);
+    if (!data || data.expiresAt < new Date()) return null;
+    
+    const user = Array.from(this.mockUsers.values()).find(u => u.id === data.userId);
+    if (!user) return null;
+    
+    return {
+      sub: user.id,
+      email: user.email,
+      name: user.name,
+      exp: Math.floor(data.expiresAt.getTime() / 1000),
+      iat: Math.floor(Date.now() / 1000),
+    };
+  }
+  
+  async refreshToken(refreshToken: string): Promise<AuthResult> {
+    // Mock refresh - just generate new token
+    const newToken = `mock-token-${Date.now()}-${Math.random().toString(36).substring(7)}`;
+    return {
+      success: true,
+      token: newToken,
+      expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
+      provider: this.name,
+    };
+  }
+  
+  async logout(userId: string): Promise<void> {
+    // Remove user's tokens
+    for (const [token, data] of this.mockTokens.entries()) {
+      if (data.userId === userId) {
+        this.mockTokens.delete(token);
+      }
+    }
+  }
+  
+  // Mock-specific methods for testing
+  async mockLogin(email: string, password: string): Promise<AuthResult> {
+    await new Promise(resolve => setTimeout(resolve, 200));
+    
+    // Demo user check
+    if (email === 'demo@primussolutions.ai' && password === 'demo123') {
+      return this.exchangeCode(email);
+    }
+    
+    // Any email with password "demo123" works in mock mode
+    if (password === 'demo123') {
+      return this.exchangeCode(email);
+    }
+    
+    return {
+      success: false,
+      error: 'Invalid credentials',
+      provider: this.name,
+    };
+  }
+  
+  async mockRegister(email: string, password: string, name: string): Promise<AuthResult> {
+    await new Promise(resolve => setTimeout(resolve, 200));
+    
+    if (this.mockUsers.has(email)) {
+      return {
+        success: false,
+        error: 'User already exists',
+        provider: this.name,
+      };
+    }
+    
+    const user: User = {
+      id: `user-${Date.now()}`,
+      email,
+      name,
+      credits: 100,
+      plan: 'free',
+      createdAt: new Date(),
+      lastLogin: new Date(),
+    };
+    
+    this.mockUsers.set(email, user);
+    return this.exchangeCode(email);
+  }
+}
+
+// Auth Service Router
+class AuthServiceRouter {
+  private providers: Map<AuthProvider, AuthProviderService> = new Map();
+  private defaultProvider: AuthProvider = 'mock';
+  
+  constructor() {
+    // Initialize all providers
+    this.providers.set('azure-ad', new AzureADProvider());
+    this.providers.set('google', new GoogleOAuthProvider());
+    this.providers.set('mock', new MockAuthProvider());
+    
+    // Determine default provider based on configuration
+    const azureProvider = this.providers.get('azure-ad')!;
+    const googleProvider = this.providers.get('google')!;
+    
+    if (azureProvider.isConfigured()) {
+      this.defaultProvider = 'azure-ad';
+    } else if (googleProvider.isConfigured()) {
+      this.defaultProvider = 'google';
+    } else {
+      this.defaultProvider = 'mock';
+    }
+    
+    console.log(`Auth service initialized with default provider: ${this.defaultProvider}`);
+  }
+  
+  getProvider(name?: AuthProvider): AuthProviderService {
+    return this.providers.get(name || this.defaultProvider) || this.providers.get('mock')!;
+  }
+  
+  getDefaultProvider(): AuthProvider {
+    return this.defaultProvider;
+  }
+  
+  getConfiguredProviders(): AuthProvider[] {
+    return Array.from(this.providers.entries())
+      .filter(([, provider]) => provider.isConfigured())
+      .map(([name]) => name);
+  }
+  
+  getAuthUrl(provider?: AuthProvider, state?: string): string {
+    return this.getProvider(provider).getAuthUrl(state);
+  }
+  
+  async exchangeCode(code: string, provider?: AuthProvider): Promise<AuthResult> {
+    return this.getProvider(provider).exchangeCode(code);
+  }
+  
+  async validateToken(token: string, provider?: AuthProvider): Promise<TokenPayload | null> {
+    return this.getProvider(provider).validateToken(token);
+  }
+  
+  async refreshToken(refreshToken: string, provider?: AuthProvider): Promise<AuthResult> {
+    return this.getProvider(provider).refreshToken(refreshToken);
+  }
+  
+  async logout(userId: string, provider?: AuthProvider): Promise<void> {
+    return this.getProvider(provider).logout(userId);
+  }
+  
+  // Convenience method for mock login
+  async login(email: string, password: string): Promise<AuthResult> {
+    const mockProvider = this.providers.get('mock') as MockAuthProvider;
+    return mockProvider.mockLogin(email, password);
+  }
+  
+  // Convenience method for mock register
+  async register(email: string, password: string, name: string): Promise<AuthResult> {
+    const mockProvider = this.providers.get('mock') as MockAuthProvider;
+    return mockProvider.mockRegister(email, password, name);
+  }
+  
+  // Get current user from token (for API routes)
+  async getCurrentUser(token: string, provider?: AuthProvider): Promise<User | null> {
+    const payload = await this.validateToken(token, provider);
+    if (!payload) return null;
+    
+    // In production, would fetch full user from database
+    return {
+      id: payload.sub,
+      email: payload.email,
+      name: payload.name,
+      credits: 0, // Would be fetched from DB
+      plan: 'free',
+      createdAt: new Date(),
+      lastLogin: new Date(),
+    };
+  }
+  
+  // Update user credits
+  async updateCredits(userId: string, amount: number): Promise<boolean> {
+    // In production, would update in database
+    console.log(`Updating credits for user ${userId} by ${amount}`);
+    return true;
   }
 }
 
 // Export singleton instance
-export const authService = AuthServiceFactory.getProvider();
-export const getAuthProviderName = () => AuthServiceFactory.getProviderName();
+export const authService = new AuthServiceRouter();
 
-// Convenience functions
-export async function login(credentials: AuthCredentials): Promise<AuthResult> {
-  return authService.login(credentials);
+// Convenience exports
+export function getAuthUrl(provider?: AuthProvider, state?: string): string {
+  return authService.getAuthUrl(provider, state);
 }
 
-export async function register(data: RegisterData): Promise<AuthResult> {
-  return authService.register(data);
+export async function login(email: string, password: string): Promise<AuthResult> {
+  return authService.login(email, password);
 }
 
-export async function logout(): Promise<void> {
-  return authService.logout();
+export async function register(email: string, password: string, name: string): Promise<AuthResult> {
+  return authService.register(email, password, name);
 }
 
-export function isSessionValid(): boolean {
-  return authService.isSessionValid();
+export async function validateToken(token: string): Promise<TokenPayload | null> {
+  return authService.validateToken(token);
 }
 
+export async function getCurrentUser(token: string): Promise<User | null> {
+  return authService.getCurrentUser(token);
+}
+
+export function getConfiguredProviders(): AuthProvider[] {
+  return authService.getConfiguredProviders();
+}
