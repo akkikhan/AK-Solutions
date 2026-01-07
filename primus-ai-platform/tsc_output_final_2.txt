@@ -1,0 +1,4 @@
+.next/types/validator.ts(215,39): error TS2307: Cannot find module '../../app/tools/agent-builder/page.js' or its corresponding type declarations.
+.next/types/validator.ts(296,39): error TS2307: Cannot find module '../../app/tools/model-hub/page.js' or its corresponding type declarations.
+.next/types/validator.ts(512,39): error TS2307: Cannot find module '../../app/api/auth/providers/route.js' or its corresponding type declarations.
+scripts/verify-db-connection.ts(17,44): error TS2554: Expected 0 arguments, but got 1.

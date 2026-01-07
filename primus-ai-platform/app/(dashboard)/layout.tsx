@@ -2,9 +2,9 @@
 
 import React, { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAuthStore } from '@/lib/store/auth-store';
+import { useSession } from 'next-auth/react';
 import DashboardLayout from '@/components/layout/DashboardLayout';
-import { mockUsers } from '@/lib/mock-data/users';
+
 
 export default function DashboardRootLayout({
   children,
@@ -12,19 +12,15 @@ export default function DashboardRootLayout({
   children: React.ReactNode;
 }) {
   const router = useRouter();
-  const { isAuthenticated, user, login } = useAuthStore();
+  const { data: session, status } = useSession();
 
   useEffect(() => {
-    // Auto-login demo user for testing (only once)
-    if (!isAuthenticated && !user) {
-      login('demo@primussolutions.ai', 'demo123').catch(() => {
-        // Silently handle errors
-      });
+    if (status === 'unauthenticated') {
+      router.push('/login');
     }
-  }, []); // Empty dependency array - only run once on mount
+  }, [status, router]);
 
-  // Show nothing while checking authentication
-  if (!isAuthenticated || !user) {
+  if (status === 'loading') {
     return (
       <div className="min-h-screen bg-slate-950 flex items-center justify-center">
         <div className="text-center">
@@ -33,6 +29,10 @@ export default function DashboardRootLayout({
         </div>
       </div>
     );
+  }
+
+  if (!session) {
+    return null;
   }
 
   return <DashboardLayout>{children}</DashboardLayout>;

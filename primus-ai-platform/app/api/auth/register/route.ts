@@ -1,141 +1,85 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { authService } from '@/lib/services/auth-service';
-import connectToDatabase from '@/lib/db';
-import User from '@/lib/models/User';
+import connectDB from '@/lib/db/connect';
+import { User } from '@/lib/db/models';
+import bcrypt from 'bcryptjs';
 
 export async function POST(request: NextRequest) {
+  console.log('Register API called');
   try {
-    const { email, password, name } = await request.json();
+    const body = await request.json();
+    console.log('Request body parsed', body);
+    const { name, email, password } = body;
 
-    if (!email || !password || !name) {
+    if (!name || !email || !password) {
       return NextResponse.json(
-        { success: false, error: 'Email, password, and name are required' },
+        { error: 'Missing required fields' },
         { status: 400 }
       );
     }
 
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    console.log('Connecting to DB...');
+    await connectDB();
+    console.log('DB Connected');
+
+    const existingUser = await User.findOne({ email });
+    console.log('Checked existing user', existingUser);
+
+    if (existingUser) {
       return NextResponse.json(
-        { success: false, error: 'Invalid email format' },
+        { error: 'User already exists' },
         { status: 400 }
       );
     }
 
-    // Validate password strength
-    if (password.length < 6) {
-      return NextResponse.json(
-        { success: false, error: 'Password must be at least 6 characters' },
-        { status: 400 }
-      );
-    }
+    console.log('Hashing password...');
+    const hashedPassword = await bcrypt.hash(password, 10);
+    console.log('Password hashed');
 
-    // Check if user exists in database
-    try {
-      await connectToDatabase();
-      
-      const existingUser = await User.findOne({ email });
-      if (existingUser) {
-        return NextResponse.json(
-          { success: false, error: 'User already exists' },
-          { status: 409 }
-        );
-      }
-    } catch (dbError) {
-      console.log('Database not available for user check');
-    }
+    const user = await User.create({
+      name,
+      email,
+      password: hashedPassword,
+      credits: 100, // Sign up bonus
+    });
+    console.log('User created', user._id);
 
-    // Register with auth service
-    const result = await authService.register(email, password, name);
-
-    if (!result.success) {
-      return NextResponse.json(
-        { success: false, error: result.error || 'Registration failed' },
-        { status: 400 }
-      );
-    }
-
-    // Create user in database
-    try {
-      await connectToDatabase();
-      
-      const newUser = await User.create({
-        email,
-        name,
-        credits: 100, // New users get 100 free credits
-        plan: 'free',
-        lastLogin: new Date(),
-      });
-
-      const response = NextResponse.json({
-        success: true,
-        user: {
-          id: newUser._id.toString(),
-          email: newUser.email,
-          name: newUser.name,
-          credits: newUser.credits,
-          plan: newUser.plan,
-          avatar: newUser.avatar,
-          createdAt: newUser.createdAt,
-          lastLogin: newUser.lastLogin,
-        },
-        token: result.token,
-        provider: result.provider,
-      });
-
-      // Set auth cookies
-      if (result.token) {
-        response.cookies.set('auth-token', result.token, {
-          httpOnly: true,
-          secure: process.env.NODE_ENV === 'production',
-          sameSite: 'lax',
-          maxAge: 60 * 60 * 24,
-          path: '/',
-        });
-        response.cookies.set('auth-provider', result.provider, {
-          httpOnly: true,
-          secure: process.env.NODE_ENV === 'production',
-          sameSite: 'lax',
-          maxAge: 60 * 60 * 24 * 7,
-          path: '/',
-        });
-      }
-
-      return response;
-    } catch (dbError) {
-      console.log('Database not available, using mock registration');
-      
-      const response = NextResponse.json({
-        success: true,
-        user: result.user,
-        token: result.token,
-        provider: result.provider,
-      });
-
-      if (result.token) {
-        response.cookies.set('auth-token', result.token, {
-          httpOnly: true,
-          secure: process.env.NODE_ENV === 'production',
-          sameSite: 'lax',
-          maxAge: 60 * 60 * 24,
-          path: '/',
-        });
-        response.cookies.set('auth-provider', result.provider, {
-          httpOnly: true,
-          secure: process.env.NODE_ENV === 'production',
-          sameSite: 'lax',
-          maxAge: 60 * 60 * 24 * 7,
-          path: '/',
-        });
-      }
-
-      return response;
-    }
-  } catch (error: any) {
-    console.error('Registration error:', error);
     return NextResponse.json(
-      { success: false, error: 'Internal server error' },
+      { message: 'User created successfully', user: { id: user._id, name: user.name, email: user.email } },
+      { status: 201 }
+    );
+  } catch (error: unknown) {
+    console.error('Registration error details:', error);
+
+    let errorMessage = 'An unexpected error occurred';
+    let errorName = 'UnknownError';
+    let validationDetails = '';
+
+    if (error instanceof Error) {
+      errorMessage = error.message;
+      errorName = error.name;
+    } else if (typeof error === 'object' && error !== null) {
+      // Fallback for non-Error objects that might look like mongoose errors
+      const errObj = error as Record<string, unknown>;
+      if (errObj.message) errorMessage = String(errObj.message);
+      if (errObj.name) errorName = String(errObj.name);
+      if (errObj.errors) {
+        validationDetails = JSON.stringify(errObj.errors, null, 2);
+      }
+    }
+
+    console.log('Error Name:', errorName);
+    console.log('Error Message:', errorMessage);
+    if (validationDetails) console.log('Error Errors:', validationDetails);
+
+    if (errorName === 'ValidationError') {
+      // Re-cast for specific structure if needed, or parse the validationDetails string if lazy
+      return NextResponse.json(
+        { error: `Validation Error: ${errorMessage}` },
+        { status: 400 }
+      );
+    }
+    return NextResponse.json(
+      { error: `Internal server error: ${errorMessage} (Name: ${errorName})` },
       { status: 500 }
     );
   }

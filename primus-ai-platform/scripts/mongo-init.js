@@ -85,3 +85,10 @@ db.users.insertOne({
 print('Primus database initialized successfully!');
 print('Demo user created: demo@primussolutions.ai');
 
+
+
+
+
+
+
+

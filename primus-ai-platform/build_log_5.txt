@@ -1,0 +1,31 @@
+
+> primus-ai-platform@0.1.0 build
+> next build
+
+ ΓÜá `images.domains` is deprecated in favor of `images.remotePatterns`. Please update next.config.ts to protect your application from malicious users.
+ ΓÜá Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of C:\Users\Akki\package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * C:\Users\Akki\primus-solution\primus-ai-platform\package-lock.json
+
+   Γû▓ Next.js 16.0.10 (Turbopack)
+
+ ΓÜá The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+   Creating an optimized production build ...
+ Γ£ô Compiled successfully in 13.4s
+   Running TypeScript ...
+Failed to compile.
+
+./app/api/generate/image/route.ts:22:7
+Type error: Object literal may only specify known properties, and 'preferredProvider' does not exist in type 'ImageGenerationOptions'.
+
+  20 |       quality,
+  21 |       n: n || 1,
+> 22 |       preferredProvider,
+     |       ^
+  23 |     });
+  24 |
+  25 |     if (!result.success) {
+Next.js build worker exited with code: 1 and signal: null

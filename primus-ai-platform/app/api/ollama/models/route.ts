@@ -1,36 +1,45 @@
-// API Route for Ollama Models List
-// Server-side proxy to avoid CORS issues
-
 import { NextResponse } from 'next/server';
-
-const OLLAMA_BASE_URL = process.env.OLLAMA_URL || 'http://localhost:11434';
+import { AIFactory } from '@/lib/ai/factory';
 
 export async function GET() {
   try {
-    const response = await fetch(`${OLLAMA_BASE_URL}/api/tags`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    });
+    const factory = AIFactory.getInstance();
+    const provider = factory.getProvider('ollama');
 
-    if (!response.ok) {
+    if (!provider) {
+      // Fallback or error? For now error to be explicit
       return NextResponse.json(
-        { error: 'Failed to fetch models from Ollama' },
-        { status: response.status }
+        { error: 'Ollama provider not configured' },
+        { status: 503 }
       );
     }
 
-    const data = await response.json();
-    return NextResponse.json(data);
-  } catch (error: any) {
+    const models = await provider.getModels();
+
+    // Transform back to what frontend expects (Ollama raw format mostly, or our unified format?)
+    // Frontend expects: `data.models` array.
+    // Our provider returns `Model[]`.
+    // Frontend line 88: `data.models?.map((m: any) => m.name)`
+    // So we should return: { models: models }
+
+    return NextResponse.json({ models });
+
+  } catch (error: unknown) {
     console.error('Error fetching Ollama models:', error);
+    const errorMessage = error instanceof Error ? error.message : 'Failed to connect to Ollama. Make sure Ollama is running on localhost:11434';
     return NextResponse.json(
-      { error: error.message || 'Failed to connect to Ollama. Make sure Ollama is running on localhost:11434' },
+      { error: errorMessage },
       { status: 500 }
     );
   }
 }
+
+
+
+
+
+
+
 
 
 

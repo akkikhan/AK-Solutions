@@ -10,7 +10,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
   try {
     const { fileId } = await params;
     const download = request.nextUrl.searchParams.get('download') === 'true';
-    
+
     // Check if file exists
     const exists = await storageService.exists(fileId);
     if (!exists) {
@@ -19,11 +19,11 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
         { status: 404 }
       );
     }
-    
+
     if (download) {
       // Return the actual file
       const buffer = await downloadFile(fileId);
-      return new NextResponse(buffer, {
+      return new NextResponse(buffer as any as BodyInit, {
         headers: {
           'Content-Type': 'application/octet-stream',
           'Content-Disposition': `attachment; filename="${fileId}"`,
@@ -53,7 +53,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 export async function DELETE(request: NextRequest, { params }: RouteParams) {
   try {
     const { fileId } = await params;
-    
+
     // Check if file exists
     const exists = await storageService.exists(fileId);
     if (!exists) {
@@ -62,9 +62,9 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
         { status: 404 }
       );
     }
-    
+
     await deleteFile(fileId);
-    
+
     return NextResponse.json({
       success: true,
       message: 'File deleted successfully',
@@ -77,4 +77,11 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
     );
   }
 }
+
+
+
+
+
+
+
 

@@ -1,3 +1,5 @@
+export { };
+
 // Comprehensive Ollama Integration Testing Script
 // Tests all features with real Ollama models
 
@@ -203,9 +205,9 @@ async function runTest(testCase: TestCase): Promise<boolean> {
   try {
     console.log(`\n🧪 Testing: ${testCase.name}`);
     console.log(`   ${testCase.description}`);
-    
+
     const startTime = Date.now();
-    
+
     const response = await fetch(`${BASE_URL}${testCase.endpoint}`, {
       method: testCase.method,
       headers: {
@@ -234,7 +236,7 @@ async function runTest(testCase: TestCase): Promise<boolean> {
       const content = data.message?.content || data.response || '';
       console.log(`   Response preview: ${content.substring(0, 100)}...`);
     }
-    
+
     return true;
   } catch (error: any) {
     console.log(`   ❌ FAILED: ${error.message}`);
@@ -272,7 +274,7 @@ async function main() {
 
   // Check Ollama directly first
   const ollamaRunning = await checkOllamaDirectly();
-  
+
   if (!ollamaRunning) {
     console.log('\n⚠️  Ollama is not running. Some tests will fail.');
     console.log('   To start Ollama:');
@@ -317,6 +319,13 @@ async function main() {
 
 // Run tests
 main().catch(console.error);
+
+
+
+
+
+
+
 
 
 

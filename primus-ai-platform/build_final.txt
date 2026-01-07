@@ -1,0 +1,173 @@
+
+> primus-ai-platform@0.1.0 build
+> next build
+
+ ΓÜá `images.domains` is deprecated in favor of `images.remotePatterns`. Please update next.config.ts to protect your application from malicious users.
+ ΓÜá Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of C:\Users\Akki\package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * C:\Users\Akki\primus-solution\primus-ai-platform\package-lock.json
+
+   Γû▓ Next.js 16.0.10 (Turbopack)
+   - Environments: .env.local
+
+ ΓÜá The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+   Creating an optimized production build ...
+ Γ£ô Compiled successfully in 21.0s
+   Running TypeScript ...
+   Collecting page data using 7 workers ...
+Auth service initialized with default provider: mock
+Auth service initialized with default provider: mock
+Auth service initialized with default provider: mock
+Auth service initialized with default provider: mock
+Payment service initialized with provider: mock
+Auth service initialized with default provider: mock
+Auth service initialized with default provider: mock
+Failed to refresh installed models: TypeError: fetch failed
+    at async i.refreshInstalledModels (C:\Users\Akki\primus-solution\primus-ai-platform\.next\server\chunks\[root-of-the-server]__c2649ec2._.js:1:8190) {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'ECONNREFUSED'
+  }
+}
+Failed to refresh installed models: TypeError: fetch failed
+    at async i.refreshInstalledModels (C:\Users\Akki\primus-solution\primus-ai-platform\.next\server\chunks\[root-of-the-server]__db42dd14._.js:1:8190) {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'ECONNREFUSED'
+  }
+}
+   Generating static pages using 7 workers (0/98) ...
+Auth service initialized with default provider: mock
+Payment service initialized with provider: mock
+Auth service initialized with default provider: mock
+   Generating static pages using 7 workers (24/98) 
+Failed to refresh installed models: TypeError: fetch failed
+    at async i.refreshInstalledModels (C:\Users\Akki\primus-solution\primus-ai-platform\.next\server\chunks\[root-of-the-server]__db42dd14._.js:1:8190) {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'ECONNREFUSED'
+  }
+}
+   Generating static pages using 7 workers (48/98) 
+   Generating static pages using 7 workers (73/98) 
+Auth service initialized with default provider: mock
+ Γ£ô Generating static pages using 7 workers (98/98) in 13.5s
+   Finalizing page optimization ...
+
+Route (app)
+Γöî Γùï /
+Γö£ Γùï /_not-found
+Γö£ Γùï /about
+Γö£ Γùï /admin
+Γö£ Γùï /api-keys
+Γö£ Γùï /api-marketplace
+Γö£ ╞Æ /api/agents
+Γö£ ╞Æ /api/apps/[slug]
+Γö£ ╞Æ /api/auth/[...nextauth]
+Γö£ ╞Æ /api/auth/callback/azure
+Γö£ ╞Æ /api/auth/callback/google
+Γö£ ╞Æ /api/auth/credits
+Γö£ ╞Æ /api/auth/custom-providers
+Γö£ ╞Æ /api/auth/login
+Γö£ ╞Æ /api/auth/logout
+Γö£ ╞Æ /api/auth/me
+Γö£ ╞Æ /api/auth/providers
+Γö£ ╞Æ /api/auth/register
+Γö£ ╞Æ /api/builders/apk
+Γö£ ╞Æ /api/builders/apk/build
+Γö£ ╞Æ /api/builders/component
+Γö£ ╞Æ /api/builders/ios
+Γö£ ╞Æ /api/builders/ios/build
+Γö£ ╞Æ /api/builders/website
+Γö£ ╞Æ /api/code/execute
+Γö£ ╞Æ /api/conversations
+Γö£ ╞Æ /api/conversations/[id]
+Γö£ ╞Æ /api/debug/drop-users
+Γö£ ╞Æ /api/files/[fileId]
+Γö£ ╞Æ /api/files/cleanup
+Γö£ ╞Æ /api/files/list
+Γö£ ╞Æ /api/files/upload
+Γö£ ╞Æ /api/generate/animated-video
+Γö£ ╞Æ /api/generate/chat
+Γö£ ╞Æ /api/generate/image
+Γö£ ╞Æ /api/generate/text
+Γö£ ╞Æ /api/generate/video
+Γö£ ╞Æ /api/generate/voice
+Γö£ ╞Æ /api/health
+Γö£ ╞Æ /api/integrations
+Γö£ ╞Æ /api/keys
+Γö£ ╞Æ /api/local/image
+Γö£ ╞Æ /api/local/video
+Γö£ ╞Æ /api/local/voice
+Γö£ ╞Æ /api/mcp
+Γö£ ╞Æ /api/models
+Γö£ ╞Æ /api/models/[modelId]
+Γö£ ╞Æ /api/models/compare
+Γö£ ╞Æ /api/models/generate
+Γö£ ╞Æ /api/models/status
+Γö£ ╞Æ /api/ollama/chat
+Γö£ ╞Æ /api/ollama/generate
+Γö£ ╞Æ /api/ollama/models
+Γö£ ╞Æ /api/payments/checkout
+Γö£ ╞Æ /api/payments/credits
+Γö£ ╞Æ /api/payments/plans
+Γö£ ╞Æ /api/payments/subscription
+Γö£ ╞Æ /api/payments/webhook
+Γö£ ╞Æ /api/plugins
+Γö£ ╞Æ /api/providers/status
+Γö£ ╞Æ /api/teams
+Γö£ ╞Æ /api/teams/[teamId]
+Γö£ ╞Æ /api/teams/[teamId]/audit
+Γö£ ╞Æ /api/teams/[teamId]/members
+Γö£ ╞Æ /api/teams/[teamId]/usage
+Γö£ ╞Æ /api/tools/idea-generator
+Γö£ ╞Æ /api/workflows
+Γö£ ╞Æ /api/workflows/templates
+Γö£ Γùï /apps
+Γö£ Γùï /clients
+Γö£ Γùï /credits
+Γö£ Γùï /dashboard
+Γö£ Γùï /docs
+Γö£ Γùï /login
+Γö£ Γùï /pricing
+Γö£ Γùï /profile
+Γö£ Γùï /register
+Γö£ Γùï /settings
+Γö£ Γùï /settings/infrastructure
+Γö£ Γùï /settings/security
+Γö£ ╞Æ /tools/[slug]
+Γö£ Γùï /tools/agent-builder
+Γö£ Γùï /tools/apk-builder
+Γö£ Γùï /tools/avatar-creator
+Γö£ Γùï /tools/code-assistant
+Γö£ Γùï /tools/component-builder
+Γö£ Γùï /tools/document-editor
+Γö£ Γùï /tools/idea-generator
+Γö£ Γùï /tools/image-generator
+Γö£ Γùï /tools/ios-builder
+Γö£ Γùï /tools/mcp-builder
+Γö£ Γùï /tools/model-hub
+Γö£ Γùï /tools/music-production
+Γö£ Γùï /tools/pdf-toolbox
+Γö£ Γùï /tools/photo-restoration
+Γö£ Γùï /tools/podcast-generator
+Γö£ Γùï /tools/presentation-maker
+Γö£ Γùï /tools/resume-creation
+Γö£ Γùï /tools/text-generator
+Γö£ Γùï /tools/video-generator
+Γö£ Γùï /tools/video-summarizer
+Γö£ Γùï /tools/voice-call
+Γö£ Γùï /tools/voice-generator
+Γö£ Γùï /tools/webpage-generator
+Γö£ Γùï /tools/website-builder
+Γöö Γùï /tools/whiteboard
+
+
+╞Æ Proxy (Middleware)
+
+Γùï  (Static)   prerendered as static content
+╞Æ  (Dynamic)  server-rendered on demand
+

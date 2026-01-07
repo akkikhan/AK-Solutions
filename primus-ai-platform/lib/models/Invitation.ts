@@ -36,3 +36,10 @@ InvitationSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 }); // Auto-del
 
 export default mongoose.models.Invitation || mongoose.model<IInvitation>('Invitation', InvitationSchema);
 
+
+
+
+
+
+
+

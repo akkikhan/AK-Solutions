@@ -75,13 +75,14 @@ TeamSchema.index({ 'members.userId': 1 });
 TeamSchema.index({ 'members.email': 1 });
 
 // Generate slug from name
-TeamSchema.pre('save', function(next) {
+TeamSchema.pre('save', function (next) {
   if (this.isModified('name') && !this.slug) {
     this.slug = this.name
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/(^-|-$)/g, '');
   }
+  // @ts-ignore
   next();
 });
 

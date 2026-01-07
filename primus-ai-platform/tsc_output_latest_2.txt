@@ -1,0 +1,54 @@
+.next/dev/types/validator.ts(485,39): error TS2306: File 'C:/Users/Akki/primus-solution/primus-ai-platform/app/api/auth/credits/route.ts' is not a module.
+.next/dev/types/validator.ts(603,31): error TS2344: Type 'typeof import("C:/Users/Akki/primus-solution/primus-ai-platform/app/api/conversations/[id]/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/conversations/[id]">'.
+  Types of property 'GET' are incompatible.
+    Type '(request: NextRequest, { params }: { params: { id: string; }; }) => Promise<NextResponse<{ error: string; }> | NextResponse<{ messages: { id: string; role: "user" | "assistant" | "system"; content: string; timestamp: Date; }[]; }>>' is not assignable to type '(request: NextRequest, context: { params: Promise<{ id: string; }>; }) => void | Response | Promise<void | Response>'.
+      Types of parameters '__1' and 'context' are incompatible.
+        Type '{ params: Promise<{ id: string; }>; }' is not assignable to type '{ params: { id: string; }; }'.
+          Types of property 'params' are incompatible.
+            Property 'id' is missing in type 'Promise<{ id: string; }>' but required in type '{ id: string; }'.
+.next/dev/types/validator.ts(773,39): error TS2306: File 'C:/Users/Akki/primus-solution/primus-ai-platform/app/api/mcp/route.ts' is not a module.
+.next/types/validator.ts(215,39): error TS2307: Cannot find module '../../app/tools/agent-builder/page.js' or its corresponding type declarations.
+.next/types/validator.ts(296,39): error TS2307: Cannot find module '../../app/tools/model-hub/page.js' or its corresponding type declarations.
+.next/types/validator.ts(476,39): error TS2306: File 'C:/Users/Akki/primus-solution/primus-ai-platform/app/api/auth/credits/route.ts' is not a module.
+.next/types/validator.ts(512,39): error TS2307: Cannot find module '../../app/api/auth/providers/route.js' or its corresponding type declarations.
+.next/types/validator.ts(594,31): error TS2344: Type 'typeof import("C:/Users/Akki/primus-solution/primus-ai-platform/app/api/conversations/[id]/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/conversations/[id]">'.
+  Types of property 'GET' are incompatible.
+    Type '(request: NextRequest, { params }: { params: { id: string; }; }) => Promise<NextResponse<{ error: string; }> | NextResponse<{ messages: { id: string; role: "user" | "assistant" | "system"; content: string; timestamp: Date; }[]; }>>' is not assignable to type '(request: NextRequest, context: { params: Promise<{ id: string; }>; }) => void | Response | Promise<void | Response>'.
+      Types of parameters '__1' and 'context' are incompatible.
+        Type '{ params: Promise<{ id: string; }>; }' is not assignable to type '{ params: { id: string; }; }'.
+          Types of property 'params' are incompatible.
+            Property 'id' is missing in type 'Promise<{ id: string; }>' but required in type '{ id: string; }'.
+.next/types/validator.ts(764,39): error TS2306: File 'C:/Users/Akki/primus-solution/primus-ai-platform/app/api/mcp/route.ts' is not a module.
+app/api/files/[fileId]/route.ts(26,31): error TS2345: Argument of type 'Buffer<ArrayBufferLike>' is not assignable to parameter of type 'BodyInit | null | undefined'.
+  Type 'Buffer<ArrayBufferLike>' is missing the following properties from type 'URLSearchParams': size, append, delete, get, and 2 more.
+app/api/health/route.ts(106,7): error TS2322: Type 'string' is not assignable to type '"none" | "local" | "azure"'.
+components/features/UniversalToolInterface.tsx(28,9): error TS2322: Type '"destructive"' is not assignable to type '"error" | "default" | "success" | "warning" | undefined'.
+components/features/UniversalToolInterface.tsx(37,9): error TS2322: Type '"destructive"' is not assignable to type '"error" | "default" | "success" | "warning" | undefined'.
+components/features/UniversalToolInterface.tsx(46,9): error TS2322: Type '"destructive"' is not assignable to type '"error" | "default" | "success" | "warning" | undefined'.
+components/features/UniversalToolInterface.tsx(109,9): error TS2322: Type '"destructive"' is not assignable to type '"error" | "default" | "success" | "warning" | undefined'.
+lib/models/Team.ts(85,3): error TS2349: This expression is not callable.
+  Type 'SaveOptions' has no call signatures.
+lib/services/ai-provider.ts(717,40): error TS2345: Argument of type 'TextGenerationOptions | undefined' is not assignable to parameter of type '(TextGenerationOptions & { preferredProvider?: ProviderName | undefined; }) | undefined'.
+  Type 'TextGenerationOptions' is not assignable to type 'TextGenerationOptions & { preferredProvider?: ProviderName | undefined; }'.
+    Type 'TextGenerationOptions' is not assignable to type '{ preferredProvider?: ProviderName | undefined; }'.
+      Types of property 'preferredProvider' are incompatible.
+        Type 'string | undefined' is not assignable to type 'ProviderName | undefined'.
+          Type 'string' is not assignable to type 'ProviderName | undefined'.
+lib/services/ai-provider.ts(721,34): error TS2345: Argument of type 'TextGenerationOptions | undefined' is not assignable to parameter of type '(TextGenerationOptions & { preferredProvider?: ProviderName | undefined; }) | undefined'.
+  Type 'TextGenerationOptions' is not assignable to type 'TextGenerationOptions & { preferredProvider?: ProviderName | undefined; }'.
+    Type 'TextGenerationOptions' is not assignable to type '{ preferredProvider?: ProviderName | undefined; }'.
+      Types of property 'preferredProvider' are incompatible.
+        Type 'string | undefined' is not assignable to type 'ProviderName | undefined'.
+          Type 'string' is not assignable to type 'ProviderName | undefined'.
+lib/services/ai-provider.ts(725,41): error TS2345: Argument of type 'ImageGenerationOptions | undefined' is not assignable to parameter of type '(ImageGenerationOptions & { preferredProvider?: ProviderName | undefined; }) | undefined'.
+  Type 'ImageGenerationOptions' is not assignable to type 'ImageGenerationOptions & { preferredProvider?: ProviderName | undefined; }'.
+    Type 'ImageGenerationOptions' is not assignable to type '{ preferredProvider?: ProviderName | undefined; }'.
+      Types of property 'preferredProvider' are incompatible.
+        Type 'string | undefined' is not assignable to type 'ProviderName | undefined'.
+          Type 'string' is not assignable to type 'ProviderName | undefined'.
+scripts/phase1-discovery.ts(232,43): error TS1205: Re-exporting a type when 'isolatedModules' is enabled requires using 'export type'.
+scripts/phase1-discovery.ts(232,55): error TS1205: Re-exporting a type when 'isolatedModules' is enabled requires using 'export type'.
+scripts/phase2-matrix.ts(165,30): error TS1205: Re-exporting a type when 'isolatedModules' is enabled requires using 'export type'.
+scripts/phase2-matrix.ts(165,42): error TS1205: Re-exporting a type when 'isolatedModules' is enabled requires using 'export type'.
+scripts/phase3-execution.ts(280,41): error TS1205: Re-exporting a type when 'isolatedModules' is enabled requires using 'export type'.
+scripts/verify-db-connection.ts(17,44): error TS2554: Expected 0 arguments, but got 1.

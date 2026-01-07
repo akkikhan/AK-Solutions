@@ -27,18 +27,18 @@ export interface HealthStatus {
 
 export async function GET(request: NextRequest) {
   const startTime = Date.now();
-  
+
   // Check Ollama
   let ollamaAvailable = false;
   let ollamaModels: string[] = [];
   let ollamaDefaultModel: string | null = null;
   let ollamaLatency: number | null = null;
-  
+
   try {
     const ollamaStart = Date.now();
     ollamaAvailable = await checkOllamaAvailable();
     ollamaLatency = Date.now() - ollamaStart;
-    
+
     if (ollamaAvailable) {
       ollamaModels = await listOllamaModels();
       ollamaDefaultModel = await getDefaultModel();
@@ -46,17 +46,17 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error('Ollama health check failed:', error);
   }
-  
+
   // Check Database (MongoDB)
   let dbAvailable = false;
   let dbLatency: number | null = null;
-  
+
   try {
     const dbStart = Date.now();
     // Import and connect to database
     const connectToDatabase = (await import('@/lib/db')).default;
     const mongoose = await connectToDatabase();
-    
+
     // Check if connected (readyState: 0=disconnected, 1=connected, 2=connecting, 3=disconnecting)
     if (mongoose.connection.readyState === 1) {
       dbAvailable = true;
@@ -65,11 +65,11 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error('Database health check failed:', error);
   }
-  
+
   // Check Storage
   const storageType = getStorageProviderName();
   let storageAvailable = true;
-  
+
   try {
     // Quick test: check if we can access the storage service
     await storageService.listFiles('health-check-test');
@@ -77,16 +77,16 @@ export async function GET(request: NextRequest) {
     storageAvailable = false;
     console.error('Storage health check failed:', error);
   }
-  
+
   // Determine overall status
   let status: 'healthy' | 'degraded' | 'unhealthy' = 'healthy';
-  
+
   if (!ollamaAvailable && !dbAvailable) {
     status = 'unhealthy';
   } else if (!ollamaAvailable || !dbAvailable) {
     status = 'degraded';
   }
-  
+
   const healthStatus: HealthStatus = {
     status,
     timestamp: new Date().toISOString(),
@@ -101,15 +101,15 @@ export async function GET(request: NextRequest) {
         available: dbAvailable,
         latency: dbLatency,
       },
-    storage: {
-      available: storageAvailable,
-      type: storageType,
-    },
+      storage: {
+        available: storageAvailable,
+        type: storageType as any,
+      },
     },
     version: process.env.npm_package_version || '1.0.0',
     environment: process.env.NODE_ENV || 'development',
   };
-  
+
   return NextResponse.json(healthStatus, {
     status: status === 'unhealthy' ? 503 : 200,
   });

@@ -1,0 +1,3 @@
+C:\Users\Akki\primus-solution\primus-ai-platform\app\api\generate\video\route.ts
+C:\Users\Akki\primus-solution\primus-ai-platform\app\api\generate\voice\route.ts
+C:\Users\Akki\primus-solution\primus-ai-platform\app\api\mcp\route.ts

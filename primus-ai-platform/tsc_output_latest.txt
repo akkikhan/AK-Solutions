@@ -1,0 +1,80 @@
+.next/dev/types/validator.ts(458,39): error TS2306: File 'C:/Users/Akki/primus-solution/primus-ai-platform/app/api/auth/credits/route.ts' is not a module.
+.next/dev/types/validator.ts(576,31): error TS2344: Type 'typeof import("C:/Users/Akki/primus-solution/primus-ai-platform/app/api/conversations/[id]/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/conversations/[id]">'.
+  Types of property 'GET' are incompatible.
+    Type '(request: NextRequest, { params }: { params: { id: string; }; }) => Promise<NextResponse<{ error: string; }> | NextResponse<{ messages: { id: string; role: "user" | "assistant" | "system"; content: string; timestamp: Date; }[]; }>>' is not assignable to type '(request: NextRequest, context: { params: Promise<{ id: string; }>; }) => void | Response | Promise<void | Response>'.
+      Types of parameters '__1' and 'context' are incompatible.
+        Type '{ params: Promise<{ id: string; }>; }' is not assignable to type '{ params: { id: string; }; }'.
+          Types of property 'params' are incompatible.
+            Property 'id' is missing in type 'Promise<{ id: string; }>' but required in type '{ id: string; }'.
+.next/dev/types/validator.ts(674,39): error TS2306: File 'C:/Users/Akki/primus-solution/primus-ai-platform/app/api/generate/video/route.ts' is not a module.
+.next/dev/types/validator.ts(683,39): error TS2306: File 'C:/Users/Akki/primus-solution/primus-ai-platform/app/api/generate/voice/route.ts' is not a module.
+.next/dev/types/validator.ts(746,39): error TS2306: File 'C:/Users/Akki/primus-solution/primus-ai-platform/app/api/mcp/route.ts' is not a module.
+.next/types/validator.ts(170,39): error TS2307: Cannot find module '../../app/login/page.js' or its corresponding type declarations.
+.next/types/validator.ts(197,39): error TS2307: Cannot find module '../../app/register/page.js' or its corresponding type declarations.
+.next/types/validator.ts(476,39): error TS2306: File 'C:/Users/Akki/primus-solution/primus-ai-platform/app/api/auth/credits/route.ts' is not a module.
+.next/types/validator.ts(594,31): error TS2344: Type 'typeof import("C:/Users/Akki/primus-solution/primus-ai-platform/app/api/conversations/[id]/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/conversations/[id]">'.
+  Types of property 'GET' are incompatible.
+    Type '(request: NextRequest, { params }: { params: { id: string; }; }) => Promise<NextResponse<{ error: string; }> | NextResponse<{ messages: { id: string; role: "user" | "assistant" | "system"; content: string; timestamp: Date; }[]; }>>' is not assignable to type '(request: NextRequest, context: { params: Promise<{ id: string; }>; }) => void | Response | Promise<void | Response>'.
+      Types of parameters '__1' and 'context' are incompatible.
+        Type '{ params: Promise<{ id: string; }>; }' is not assignable to type '{ params: { id: string; }; }'.
+          Types of property 'params' are incompatible.
+            Property 'id' is missing in type 'Promise<{ id: string; }>' but required in type '{ id: string; }'.
+.next/types/validator.ts(683,39): error TS2306: File 'C:/Users/Akki/primus-solution/primus-ai-platform/app/api/generate/video/route.ts' is not a module.
+.next/types/validator.ts(692,39): error TS2306: File 'C:/Users/Akki/primus-solution/primus-ai-platform/app/api/generate/voice/route.ts' is not a module.
+.next/types/validator.ts(755,39): error TS2306: File 'C:/Users/Akki/primus-solution/primus-ai-platform/app/api/mcp/route.ts' is not a module.
+app/api/files/[fileId]/route.ts(26,31): error TS2345: Argument of type 'Buffer<ArrayBufferLike>' is not assignable to parameter of type 'BodyInit | null | undefined'.
+  Type 'Buffer<ArrayBufferLike>' is missing the following properties from type 'URLSearchParams': size, append, delete, get, and 2 more.
+app/api/generate/chat/route.ts(25,7): error TS2353: Object literal may only specify known properties, and 'preferredProvider' does not exist in type 'TextGenerationOptions'.
+app/api/generate/image/route.ts(22,7): error TS2353: Object literal may only specify known properties, and 'preferredProvider' does not exist in type 'ImageGenerationOptions'.
+app/api/generate/text/route.ts(19,7): error TS2353: Object literal may only specify known properties, and 'preferredProvider' does not exist in type 'TextGenerationOptions'.
+app/api/health/route.ts(106,7): error TS2322: Type 'string' is not assignable to type '"none" | "local" | "azure"'.
+components/features/UniversalToolInterface.tsx(28,9): error TS2322: Type '"destructive"' is not assignable to type '"error" | "default" | "success" | "warning" | undefined'.
+components/features/UniversalToolInterface.tsx(37,9): error TS2322: Type '"destructive"' is not assignable to type '"error" | "default" | "success" | "warning" | undefined'.
+components/features/UniversalToolInterface.tsx(46,9): error TS2322: Type '"destructive"' is not assignable to type '"error" | "default" | "success" | "warning" | undefined'.
+components/features/UniversalToolInterface.tsx(109,9): error TS2322: Type '"destructive"' is not assignable to type '"error" | "default" | "success" | "warning" | undefined'.
+lib/models/Team.ts(85,3): error TS2349: This expression is not callable.
+  Type 'SaveOptions' has no call signatures.
+scripts/ai-tools-test-suite.ts(8,7): error TS2451: Cannot redeclare block-scoped variable 'BASE_URL'.
+scripts/ai-tools-test-suite.ts(44,3): error TS2739: Type '{ level: "Easy"; prompt: string; expectedBehavior: string; }' is missing the following properties from type 'TestCase': name, description, endpoint, method, expectedStatus
+scripts/ai-tools-test-suite.ts(49,3): error TS2739: Type '{ level: "Medium"; prompt: string; expectedBehavior: string; }' is missing the following properties from type 'TestCase': name, description, endpoint, method, expectedStatus
+scripts/ai-tools-test-suite.ts(54,3): error TS2739: Type '{ level: "Hard"; prompt: string; expectedBehavior: string; }' is missing the following properties from type 'TestCase': name, description, endpoint, method, expectedStatus
+scripts/ai-tools-test-suite.ts(59,3): error TS2739: Type '{ level: "Complex"; prompt: string; expectedBehavior: string; }' is missing the following properties from type 'TestCase': name, description, endpoint, method, expectedStatus
+scripts/ai-tools-test-suite.ts(67,3): error TS2739: Type '{ level: "Easy"; prompt: string; expectedBehavior: string; }' is missing the following properties from type 'TestCase': name, description, endpoint, method, expectedStatus
+scripts/ai-tools-test-suite.ts(72,3): error TS2739: Type '{ level: "Medium"; prompt: string; expectedBehavior: string; }' is missing the following properties from type 'TestCase': name, description, endpoint, method, expectedStatus
+scripts/ai-tools-test-suite.ts(77,3): error TS2739: Type '{ level: "Hard"; prompt: string; expectedBehavior: string; }' is missing the following properties from type 'TestCase': name, description, endpoint, method, expectedStatus
+scripts/ai-tools-test-suite.ts(82,3): error TS2739: Type '{ level: "Complex"; prompt: string; expectedBehavior: string; }' is missing the following properties from type 'TestCase': name, description, endpoint, method, expectedStatus
+scripts/ai-tools-test-suite.ts(90,3): error TS2739: Type '{ level: "Easy"; prompt: string; expectedBehavior: string; }' is missing the following properties from type 'TestCase': name, description, endpoint, method, expectedStatus
+scripts/ai-tools-test-suite.ts(95,3): error TS2739: Type '{ level: "Medium"; prompt: string; expectedBehavior: string; }' is missing the following properties from type 'TestCase': name, description, endpoint, method, expectedStatus
+scripts/ai-tools-test-suite.ts(100,3): error TS2739: Type '{ level: "Hard"; prompt: string; expectedBehavior: string; }' is missing the following properties from type 'TestCase': name, description, endpoint, method, expectedStatus
+scripts/ai-tools-test-suite.ts(105,3): error TS2739: Type '{ level: "Complex"; prompt: string; expectedBehavior: string; }' is missing the following properties from type 'TestCase': name, description, endpoint, method, expectedStatus
+scripts/ai-tools-test-suite.ts(113,3): error TS2739: Type '{ level: "Easy"; prompt: string; expectedBehavior: string; }' is missing the following properties from type 'TestCase': name, description, endpoint, method, expectedStatus
+scripts/ai-tools-test-suite.ts(118,3): error TS2739: Type '{ level: "Medium"; prompt: string; expectedBehavior: string; }' is missing the following properties from type 'TestCase': name, description, endpoint, method, expectedStatus
+scripts/ai-tools-test-suite.ts(123,3): error TS2739: Type '{ level: "Hard"; prompt: string; expectedBehavior: string; }' is missing the following properties from type 'TestCase': name, description, endpoint, method, expectedStatus
+scripts/ai-tools-test-suite.ts(128,3): error TS2739: Type '{ level: "Complex"; prompt: string; expectedBehavior: string; }' is missing the following properties from type 'TestCase': name, description, endpoint, method, expectedStatus
+scripts/ai-tools-test-suite.ts(328,16): error TS2393: Duplicate function implementation.
+scripts/phase1-discovery.ts(232,43): error TS1205: Re-exporting a type when 'isolatedModules' is enabled requires using 'export type'.
+scripts/phase1-discovery.ts(232,55): error TS1205: Re-exporting a type when 'isolatedModules' is enabled requires using 'export type'.
+scripts/phase2-matrix.ts(165,30): error TS1205: Re-exporting a type when 'isolatedModules' is enabled requires using 'export type'.
+scripts/phase2-matrix.ts(165,42): error TS1205: Re-exporting a type when 'isolatedModules' is enabled requires using 'export type'.
+scripts/phase3-execution.ts(280,41): error TS1205: Re-exporting a type when 'isolatedModules' is enabled requires using 'export type'.
+scripts/quick-test-all-tools.ts(8,7): error TS2451: Cannot redeclare block-scoped variable 'BASE_URL'.
+scripts/quick-test-all-tools.ts(34,18): error TS2345: Argument of type '{ durationMs: number; success: boolean; response?: string; error?: string; tool: string; model: string; level: string; }' is not assignable to parameter of type 'TestResult'.
+  Type '{ durationMs: number; success: boolean; response?: string | undefined; error?: string | undefined; tool: string; model: string; level: string; }' is missing the following properties from type 'TestResult': prompt, timestamp
+scripts/quick-test-all-tools.ts(38,18): error TS2345: Argument of type '{ tool: string; model: string; level: string; success: false; error: any; durationMs: number; }' is not assignable to parameter of type 'TestResult'.
+  Type '{ tool: string; model: string; level: string; success: false; error: any; durationMs: number; }' is missing the following properties from type 'TestResult': prompt, timestamp
+scripts/quick-test-all-tools.ts(99,16): error TS2393: Duplicate function implementation.
+scripts/test-ollama-integration.ts(4,7): error TS2451: Cannot redeclare block-scoped variable 'BASE_URL'.
+scripts/test-ollama-integration.ts(19,3): error TS2739: Type '{ name: string; description: string; endpoint: string; method: string; expectedStatus: number; validate: (data: any) => any; }' is missing the following properties from type 'TestCase': level, prompt, expectedBehavior
+scripts/test-ollama-integration.ts(31,3): error TS2739: Type '{ name: string; description: string; endpoint: string; method: string; expectedStatus: number; validate: (data: any) => boolean; }' is missing the following properties from type 'TestCase': level, prompt, expectedBehavior
+scripts/test-ollama-integration.ts(45,3): error TS2739: Type '{ name: string; description: string; endpoint: string; method: string; body: { model: string; messages: { role: string; content: string; }[]; stream: false; }; expectedStatus: number; validate: (data: any) => any; }' is missing the following properties from type 'TestCase': level, prompt, expectedBehavior
+scripts/test-ollama-integration.ts(64,3): error TS2739: Type '{ name: string; description: string; endpoint: string; method: string; body: { model: string; messages: { role: string; content: string; }[]; stream: false; }; expectedStatus: number; validate: (data: any) => any; }' is missing the following properties from type 'TestCase': level, prompt, expectedBehavior
+scripts/test-ollama-integration.ts(84,3): error TS2739: Type '{ name: string; description: string; endpoint: string; method: string; body: { model: string; messages: { role: string; content: string; }[]; stream: false; }; expectedStatus: number; validate: (data: any) => boolean; }' is missing the following properties from type 'TestCase': level, prompt, expectedBehavior
+scripts/test-ollama-integration.ts(104,3): error TS2739: Type '{ name: string; description: string; endpoint: string; method: string; body: { model: string; messages: { role: string; content: string; }[]; stream: false; }; expectedStatus: number; validate: (data: any) => any; }' is missing the following properties from type 'TestCase': level, prompt, expectedBehavior
+scripts/test-ollama-integration.ts(124,3): error TS2739: Type '{ name: string; description: string; endpoint: string; method: string; body: { model: string; messages: { role: string; content: string; }[]; stream: false; }; expectedStatus: number; validate: (data: any) => boolean; }' is missing the following properties from type 'TestCase': level, prompt, expectedBehavior
+scripts/test-ollama-integration.ts(144,3): error TS2739: Type '{ name: string; description: string; endpoint: string; method: string; body: { model: string; messages: { role: string; content: string; }[]; stream: false; }; expectedStatus: number; validate: (data: any) => any; }' is missing the following properties from type 'TestCase': level, prompt, expectedBehavior
+scripts/test-ollama-integration.ts(166,3): error TS2739: Type '{ name: string; description: string; endpoint: string; method: string; body: { model: string; prompt: string; stream: false; }; expectedStatus: number; validate: (data: any) => any; }' is missing the following properties from type 'TestCase': level, prompt, expectedBehavior
+scripts/test-ollama-integration.ts(183,3): error TS2739: Type '{ name: string; description: string; endpoint: string; method: string; body: { model: string; messages: { role: string; content: string; }[]; stream: false; }; expectedStatus: number; validate: (data: any) => boolean; }' is missing the following properties from type 'TestCase': level, prompt, expectedBehavior
+scripts/test-ollama-integration.ts(268,16): error TS2393: Duplicate function implementation.
+scripts/test-video-generation.ts(6,7): error TS2451: Cannot redeclare block-scoped variable 'BASE_URL'.
+scripts/test-video-generation.ts(15,16): error TS2393: Duplicate function implementation.
+scripts/verify-db-connection.ts(15,44): error TS2554: Expected 0 arguments, but got 1.

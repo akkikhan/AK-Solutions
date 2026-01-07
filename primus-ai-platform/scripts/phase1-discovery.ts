@@ -39,14 +39,14 @@ interface TestManifest {
 async function discoverTools(): Promise<ToolConfig[]> {
   await connectToDatabase();
   const apps = await App.find({ status: 'active' }).lean();
-  
+
   const tools: ToolConfig[] = [];
-  
+
   for (const app of apps) {
     const tool = await analyzeTool(app);
     tools.push(tool);
   }
-  
+
   return tools;
 }
 
@@ -54,10 +54,10 @@ async function analyzeTool(app: any): Promise<ToolConfig> {
   const type = determineToolType(app.category, app.slug);
   const models = await getAvailableModels(type);
   const options = await getToolOptions(app.slug, type);
-  
+
   // Calculate permutations
   const permutations = calculatePermutations(models, options);
-  
+
   return {
     name: app.name,
     slug: app.slug,
@@ -100,7 +100,7 @@ async function getAvailableModels(type: ToolConfig['type']): Promise<string[]> {
   } catch (e) {
     console.warn('Could not fetch Ollama models, using defaults');
   }
-  
+
   // Default models based on type
   switch (type) {
     case 'image':
@@ -119,7 +119,7 @@ async function getAvailableModels(type: ToolConfig['type']): Promise<string[]> {
 
 async function getToolOptions(slug: string, type: ToolConfig['type']): Promise<ToolConfig['options']> {
   const options: ToolConfig['options'] = {};
-  
+
   switch (type) {
     case 'image':
       options.style = ['realistic', 'cinematic', 'anime', 'artistic', 'photographic', 'digital-art'];
@@ -139,19 +139,19 @@ async function getToolOptions(slug: string, type: ToolConfig['type']): Promise<T
       options.maxTokens = [512, 1024, 2048, 4096];
       break;
   }
-  
+
   return options;
 }
 
 function calculatePermutations(models: string[], options: ToolConfig['options']): number {
   let count = models.length;
-  
+
   for (const [key, values] of Object.entries(options)) {
     if (Array.isArray(values)) {
       count *= values.length;
     }
   }
-  
+
   return count;
 }
 
@@ -173,7 +173,7 @@ function determineApiEndpoint(slug: string, type: ToolConfig['type']): string {
 
 async function generateManifest(tools: ToolConfig[]): Promise<TestManifest> {
   const totalPermutations = tools.reduce((sum, tool) => sum + tool.total_permutations, 0);
-  
+
   return {
     repository: 'primus-solution',
     scan_date: new Date().toISOString(),
@@ -186,26 +186,26 @@ async function generateManifest(tools: ToolConfig[]): Promise<TestManifest> {
 async function main() {
   console.log('🔍 Phase 1: Repository Analysis & Tool Discovery');
   console.log('='.repeat(60));
-  
+
   // Ensure test results directory exists
   await fs.mkdir(TEST_RESULTS_DIR, { recursive: true });
-  
+
   // Discover all tools
   console.log('\n📦 Discovering tools from database...');
   const tools = await discoverTools();
-  
+
   console.log(`✅ Found ${tools.length} tools`);
-  
+
   // Generate manifest
   console.log('\n📝 Generating tool inventory manifest...');
   const manifest = await generateManifest(tools);
-  
+
   // Save manifest
   const manifestPath = path.join(TEST_RESULTS_DIR, '_manifest.json');
   await fs.writeFile(manifestPath, JSON.stringify(manifest, null, 2));
-  
+
   console.log(`✅ Manifest saved to: ${manifestPath}`);
-  
+
   // Print summary
   console.log('\n📊 Discovery Summary:');
   console.log(`   Total Tools: ${manifest.total_tools}`);
@@ -218,10 +218,10 @@ async function main() {
   for (const [type, count] of Object.entries(byType)) {
     console.log(`     ${type}: ${count} tools`);
   }
-  
+
   console.log('\n✅ Phase 1 Complete!');
   console.log(`\n📁 Results stored in: ${TEST_RESULTS_DIR}`);
-  
+
   return manifest;
 }
 
@@ -229,5 +229,6 @@ if (require.main === module) {
   main().catch(console.error);
 }
 
-export { discoverTools, generateManifest, ToolConfig, TestManifest };
+export { discoverTools, generateManifest };
+export type { ToolConfig, TestManifest };
 

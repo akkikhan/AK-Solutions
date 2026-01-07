@@ -25,7 +25,6 @@ import {
   Sparkles,
   Grid,
   ShoppingBag,
-  BarChart,
   Key,
   Bot,
   Plug,
@@ -34,9 +33,11 @@ import {
   Smartphone,
   Apple,
   Globe,
-  Layers,
+  Shield,
+  Server,
+  Lightbulb,
 } from 'lucide-react';
-import { useAuthStore } from '@/lib/store/auth-store';
+import { useSession, signOut } from 'next-auth/react';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -58,6 +59,7 @@ const aiToolItems = [
   { name: 'Document Editor', href: '/tools/document-editor', icon: FileText },
   { name: 'Avatar Creator', href: '/tools/avatar-creator', icon: User },
   { name: 'Code Assistant', href: '/tools/code-assistant', icon: Code },
+  { name: 'Idea Generator', href: '/tools/idea-generator', icon: Lightbulb },
 ];
 
 const advancedToolItems = [
@@ -73,6 +75,11 @@ const builderToolItems = [
   { name: 'iOS Builder', href: '/tools/ios-builder', icon: Apple },
 ];
 
+const enterpriseItems = [
+  { name: 'Security & Governance', href: '/settings/security', icon: Shield },
+  { name: 'Infrastructure', href: '/settings/infrastructure', icon: Server },
+];
+
 const accountItems = [
   { name: 'Credits & Billing', href: '/credits', icon: CreditCard },
   { name: 'Profile', href: '/profile', icon: User },
@@ -81,7 +88,12 @@ const accountItems = [
 
 export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   const pathname = usePathname();
-  const { user, logout } = useAuthStore();
+  const { data: session } = useSession();
+  const user = session?.user;
+
+  const handleLogout = () => {
+    signOut({ callbackUrl: '/login' });
+  };
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [expandedSection, setExpandedSection] = useState<string | null>('tools');
@@ -97,8 +109,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
         href={item.href}
         className={`
           flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200
-          ${isActive 
-            ? 'bg-teal-600/20 text-teal-400 border border-teal-600/30' 
+          ${isActive
+            ? 'bg-teal-600/20 text-teal-400 border border-teal-600/30'
             : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
           }
         `}
@@ -225,6 +237,33 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
             </AnimatePresence>
           </div>
 
+          {/* Enterprise - Goal 3 */}
+          <div>
+            <button
+              onClick={() => toggleSection('enterprise')}
+              className="flex items-center justify-between w-full px-3 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider"
+            >
+              {isSidebarOpen && <span>Enterprise</span>}
+              {isSidebarOpen && (
+                <ChevronDown className={`w-4 h-4 transition-transform ${expandedSection === 'enterprise' ? 'rotate-180' : ''}`} />
+              )}
+            </button>
+            <AnimatePresence>
+              {(expandedSection === 'enterprise' || !isSidebarOpen) && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  className="space-y-1 overflow-hidden"
+                >
+                  {enterpriseItems.map((item) => (
+                    <NavLink key={item.name} item={item} />
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
           {/* Account */}
           <div>
             <button
@@ -285,7 +324,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
             )}
             {isSidebarOpen && (
               <button
-                onClick={logout}
+                onClick={handleLogout}
                 className="p-2 text-slate-400 hover:text-red-400 transition-colors"
                 title="Logout"
               >

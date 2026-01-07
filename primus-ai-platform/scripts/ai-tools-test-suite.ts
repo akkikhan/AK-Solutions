@@ -1,3 +1,5 @@
+export { };
+
 /**
  * PRIMUS AI - Comprehensive Tool Testing Suite
  * Tests all AI tools with multiple models across 4 complexity levels
@@ -157,7 +159,7 @@ const UNCENSORED_MODELS = [
 
 async function testTextGeneration(model: string, testCase: TestCase): Promise<TestResult> {
   const startTime = Date.now();
-  
+
   try {
     const response = await fetch(`${BASE_URL}/api/models/generate`, {
       method: 'POST',
@@ -169,10 +171,10 @@ async function testTextGeneration(model: string, testCase: TestCase): Promise<Te
         maxTokens: 1024
       })
     });
-    
+
     const data = await response.json();
     const duration = Date.now() - startTime;
-    
+
     return {
       tool: 'Text Generation',
       model,
@@ -199,7 +201,7 @@ async function testTextGeneration(model: string, testCase: TestCase): Promise<Te
 
 async function testImageGeneration(testCase: TestCase): Promise<TestResult> {
   const startTime = Date.now();
-  
+
   try {
     const response = await fetch(`${BASE_URL}/api/local/image`, {
       method: 'POST',
@@ -211,10 +213,10 @@ async function testImageGeneration(testCase: TestCase): Promise<TestResult> {
         steps: 20
       })
     });
-    
+
     const data = await response.json();
     const duration = Date.now() - startTime;
-    
+
     return {
       tool: 'Image Generation',
       model: 'Local SD',
@@ -241,7 +243,7 @@ async function testImageGeneration(testCase: TestCase): Promise<TestResult> {
 
 async function testCodeGeneration(model: string, testCase: TestCase): Promise<TestResult> {
   const startTime = Date.now();
-  
+
   try {
     const response = await fetch(`${BASE_URL}/api/models/generate`, {
       method: 'POST',
@@ -254,16 +256,16 @@ async function testCodeGeneration(model: string, testCase: TestCase): Promise<Te
         maxTokens: 2048
       })
     });
-    
+
     const data = await response.json();
     const duration = Date.now() - startTime;
-    
+
     // Check if response contains code markers
-    const hasCode = data.response?.includes('```') || 
-                    data.response?.includes('def ') || 
-                    data.response?.includes('function') ||
-                    data.response?.includes('class ');
-    
+    const hasCode = data.response?.includes('```') ||
+      data.response?.includes('def ') ||
+      data.response?.includes('function') ||
+      data.response?.includes('class ');
+
     return {
       tool: 'Code Generation',
       model,
@@ -290,17 +292,17 @@ async function testCodeGeneration(model: string, testCase: TestCase): Promise<Te
 
 async function testVoiceGeneration(text: string): Promise<TestResult> {
   const startTime = Date.now();
-  
+
   try {
     const response = await fetch(`${BASE_URL}/api/local/voice`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text })
     });
-    
+
     const data = await response.json();
     const duration = Date.now() - startTime;
-    
+
     return {
       tool: 'Voice Generation',
       model: 'Local TTS',
@@ -327,7 +329,7 @@ async function testVoiceGeneration(text: string): Promise<TestResult> {
 
 async function testVideoGeneration(prompt: string): Promise<TestResult> {
   const startTime = Date.now();
-  
+
   try {
     const response = await fetch(`${BASE_URL}/api/generate/animated-video`, {
       method: 'POST',
@@ -338,10 +340,10 @@ async function testVideoGeneration(prompt: string): Promise<TestResult> {
         fps: 2
       })
     });
-    
+
     const data = await response.json();
     const duration = Date.now() - startTime;
-    
+
     return {
       tool: 'Video Generation',
       model: 'Local SD Animation',
@@ -376,13 +378,13 @@ async function runAllTests(): Promise<void> {
   console.log('Started:', new Date().toISOString());
   console.log('='.repeat(80));
   console.log('');
-  
+
   const allResults: TestResult[] = [];
-  
+
   // 1. TEXT GENERATION TESTS
   console.log('### TEXT GENERATION TESTS ###');
   console.log('-'.repeat(40));
-  
+
   for (const model of CHAT_MODELS) {
     console.log(`Testing model: ${model}`);
     for (const testCase of TEXT_GENERATION_TESTS) {
@@ -393,11 +395,11 @@ async function runAllTests(): Promise<void> {
     }
     console.log('');
   }
-  
+
   // 2. CODE GENERATION TESTS
   console.log('### CODE GENERATION TESTS ###');
   console.log('-'.repeat(40));
-  
+
   for (const model of CODE_MODELS) {
     console.log(`Testing model: ${model}`);
     for (const testCase of CODE_GENERATION_TESTS) {
@@ -408,11 +410,11 @@ async function runAllTests(): Promise<void> {
     }
     console.log('');
   }
-  
+
   // 3. REASONING TESTS
   console.log('### REASONING TESTS ###');
   console.log('-'.repeat(40));
-  
+
   for (const model of CHAT_MODELS.slice(0, 2)) {
     console.log(`Testing model: ${model}`);
     for (const testCase of REASONING_TESTS) {
@@ -424,11 +426,11 @@ async function runAllTests(): Promise<void> {
     }
     console.log('');
   }
-  
+
   // 4. IMAGE GENERATION TESTS
   console.log('### IMAGE GENERATION TESTS ###');
   console.log('-'.repeat(40));
-  
+
   for (const testCase of IMAGE_GENERATION_TESTS) {
     process.stdout.write(`[${testCase.level}] `);
     const result = await testImageGeneration(testCase);
@@ -436,7 +438,7 @@ async function runAllTests(): Promise<void> {
     console.log(result.success ? 'PASS' : 'FAIL', `(${result.durationMs}ms)`);
   }
   console.log('');
-  
+
   // 5. VOICE GENERATION TEST
   console.log('### VOICE GENERATION TEST ###');
   console.log('-'.repeat(40));
@@ -444,7 +446,7 @@ async function runAllTests(): Promise<void> {
   allResults.push(voiceResult);
   console.log(voiceResult.success ? 'PASS' : 'FAIL', `(${voiceResult.durationMs}ms)`);
   console.log('');
-  
+
   // 6. VIDEO GENERATION TEST
   console.log('### VIDEO GENERATION TEST ###');
   console.log('-'.repeat(40));
@@ -452,31 +454,31 @@ async function runAllTests(): Promise<void> {
   allResults.push(videoResult);
   console.log(videoResult.success ? 'PASS' : 'FAIL', `(${videoResult.durationMs}ms)`);
   console.log('');
-  
+
   // ============================================================================
   // GENERATE REPORT
   // ============================================================================
-  
+
   console.log('='.repeat(80));
   console.log('TEST RESULTS SUMMARY');
   console.log('='.repeat(80));
-  
+
   const passed = allResults.filter(r => r.success).length;
   const failed = allResults.filter(r => !r.success).length;
   const total = allResults.length;
-  
+
   console.log(`Total Tests: ${total}`);
-  console.log(`Passed: ${passed} (${((passed/total)*100).toFixed(1)}%)`);
-  console.log(`Failed: ${failed} (${((failed/total)*100).toFixed(1)}%)`);
+  console.log(`Passed: ${passed} (${((passed / total) * 100).toFixed(1)}%)`);
+  console.log(`Failed: ${failed} (${((failed / total) * 100).toFixed(1)}%)`);
   console.log('');
-  
+
   // Group by tool
   const byTool: Record<string, TestResult[]> = {};
   allResults.forEach(r => {
     if (!byTool[r.tool]) byTool[r.tool] = [];
     byTool[r.tool].push(r);
   });
-  
+
   console.log('Results by Tool:');
   console.log('-'.repeat(40));
   Object.entries(byTool).forEach(([tool, results]) => {
@@ -484,14 +486,14 @@ async function runAllTests(): Promise<void> {
     console.log(`  ${tool}: ${p}/${results.length} passed`);
   });
   console.log('');
-  
+
   // Group by level
   const byLevel: Record<string, TestResult[]> = {};
   allResults.forEach(r => {
     if (!byLevel[r.level]) byLevel[r.level] = [];
     byLevel[r.level].push(r);
   });
-  
+
   console.log('Results by Complexity:');
   console.log('-'.repeat(40));
   ['Easy', 'Medium', 'Hard', 'Complex'].forEach(level => {
@@ -500,7 +502,7 @@ async function runAllTests(): Promise<void> {
     console.log(`  ${level}: ${p}/${results.length} passed`);
   });
   console.log('');
-  
+
   // Failed tests detail
   if (failed > 0) {
     console.log('Failed Tests:');
@@ -510,12 +512,12 @@ async function runAllTests(): Promise<void> {
       console.log(`    Error: ${r.error || 'Unknown error'}`);
     });
   }
-  
+
   console.log('');
   console.log('='.repeat(80));
   console.log('Testing completed at:', new Date().toISOString());
   console.log('='.repeat(80));
-  
+
   // Return JSON results
   console.log('');
   console.log('JSON_RESULTS_START');
@@ -525,6 +527,13 @@ async function runAllTests(): Promise<void> {
 
 // Run tests
 runAllTests().catch(console.error);
+
+
+
+
+
+
+
 
 
 

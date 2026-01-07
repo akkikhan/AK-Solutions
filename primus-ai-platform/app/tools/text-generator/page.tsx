@@ -8,20 +8,17 @@ import {
   Copy,
   Check,
   RefreshCw,
-  Settings,
   History,
   Zap,
   User,
   Bot,
-  ChevronDown,
   Loader2,
   Plus,
-  Trash2,
 } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
-import { useAuthStore } from '@/lib/store/auth-store';
+import { useSession } from 'next-auth/react';
 
 interface Message {
   id: string;
@@ -37,14 +34,6 @@ interface Conversation {
   createdAt: Date;
 }
 
-const mockResponses = [
-  "I'd be happy to help you with that! Let me break this down for you...",
-  "That's a great question! Here's what I think...",
-  "Based on my analysis, here are the key points to consider...",
-  "Let me provide you with a comprehensive answer...",
-  "Excellent question! Allow me to explain...",
-];
-
 const suggestedPrompts = [
   "Explain quantum computing in simple terms",
   "Write a professional email to a client",
@@ -54,7 +43,8 @@ const suggestedPrompts = [
 ];
 
 export default function TextGeneratorPage() {
-  const { user, updateCredits } = useAuthStore();
+  const { data: session, update } = useSession();
+  const user = session?.user;
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -66,7 +56,7 @@ export default function TextGeneratorPage() {
   const [availableModels, setAvailableModels] = useState<string[]>([]);
   const [ollamaAvailable, setOllamaAvailable] = useState<boolean>(false);
   const [ollamaError, setOllamaError] = useState<string | null>(null);
-  
+
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -85,11 +75,10 @@ export default function TextGeneratorPage() {
         const response = await fetch('/api/ollama/models');
         if (response.ok) {
           const data = await response.json();
-          const models = data.models?.map((m: any) => m.name) || [];
+          const models = data.models?.map((m: { name: string }) => m.name) || [];
           setAvailableModels(models);
           setOllamaAvailable(models.length > 0);
           if (models.length > 0 && !models.includes(selectedModel)) {
-            // Use first available model or prefer llama3.2/llama3
             const preferred = models.find((m: string) => m.includes('llama3.2') || m.includes('llama3')) || models[0];
             setSelectedModel(preferred);
           }
@@ -97,13 +86,63 @@ export default function TextGeneratorPage() {
           setOllamaAvailable(false);
           setOllamaError('Ollama is not running. Please start Ollama on localhost:11434');
         }
-      } catch (error) {
+      } catch {
         setOllamaAvailable(false);
         setOllamaError('Failed to connect to Ollama. Make sure Ollama is running.');
       }
     };
     checkOllama();
+  }, [selectedModel]);
+
+  // Load conversation history
+  useEffect(() => {
+    const fetchHistory = async () => {
+      try {
+        const res = await fetch('/api/conversations');
+        if (res.ok) {
+          const data = await res.json();
+          const mapped = data.conversations.map((c: { id: string; title: string; createdAt: string }) => ({
+            id: c.id,
+            title: c.title,
+            messages: [],
+            createdAt: new Date(c.createdAt)
+          }));
+          setConversations(mapped);
+        }
+      } catch (e) {
+        console.error("Failed to load history", e);
+      }
+    };
+    fetchHistory();
   }, []);
+
+  const handleSelectConversation = async (convId: string) => {
+    setActiveConversation(convId);
+    setIsLoading(true);
+    try {
+      const res = await fetch(`/api/conversations/${convId}`);
+      if (res.ok) {
+        const data = await res.json();
+        const mappedMessages = data.messages.map((m: { id: string; role: 'user' | 'assistant'; content: string; timestamp: string }) => ({
+          id: m.id,
+          role: m.role,
+          content: m.content,
+          timestamp: new Date(m.timestamp)
+        }));
+        setMessages(mappedMessages);
+      }
+    } catch (e) {
+      console.error("Failed to load messages", e);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleNewConversation = () => {
+    setMessages([]);
+    setActiveConversation(null);
+    setInputValue('');
+  };
 
   const handleSubmit = async (e?: React.FormEvent) => {
     e?.preventDefault();
@@ -123,7 +162,6 @@ export default function TextGeneratorPage() {
     setOllamaError(null);
 
     try {
-      // Use real Ollama API
       const response = await fetch('/api/ollama/chat', {
         method: 'POST',
         headers: {
@@ -135,6 +173,7 @@ export default function TextGeneratorPage() {
             ...messages.map(m => ({ role: m.role, content: m.content })),
             { role: 'user', content: currentInput }
           ],
+          conversationId: activeConversation,
           stream: false,
         }),
       });
@@ -147,6 +186,23 @@ export default function TextGeneratorPage() {
       const data = await response.json();
       const assistantContent = data.message?.content || 'No response generated';
 
+      if (data.conversationId && !activeConversation) {
+        setActiveConversation(data.conversationId);
+
+        // Refresh history
+        const res = await fetch('/api/conversations');
+        if (res.ok) {
+          const historyData = await res.json();
+          const mapped = historyData.conversations.map((c: { id: string; title: string; createdAt: string }) => ({
+            id: c.id,
+            title: c.title,
+            messages: [],
+            createdAt: new Date(c.createdAt)
+          }));
+          setConversations(mapped);
+        }
+      }
+
       const assistantMessage: Message = {
         id: `msg-${Date.now() + 1}`,
         role: 'assistant',
@@ -155,16 +211,17 @@ export default function TextGeneratorPage() {
       };
 
       setMessages((prev) => [...prev, assistantMessage]);
-      updateCredits(-1);
-    } catch (error: any) {
+      await update(); // Refresh session to update credits
+    } catch (error: unknown) {
       console.error('Error calling Ollama:', error);
-      setOllamaError(error.message || 'Failed to connect to Ollama');
-      
-      // Fallback to mock response if Ollama fails
+      const errorMessage = error instanceof Error ? error.message : 'Failed to connect to Ollama';
+      setOllamaError(errorMessage);
+
+      // Fallback
       const assistantMessage: Message = {
         id: `msg-${Date.now() + 1}`,
         role: 'assistant',
-        content: `⚠️ **Ollama Connection Error**\n\n${error.message}\n\n**Fallback Response:**\n\nI apologize, but I'm unable to connect to the AI model right now. Please ensure Ollama is running on localhost:11434 and try again.\n\nTo start Ollama:\n1. Install Ollama from https://ollama.ai\n2. Run: \`ollama serve\`\n3. Pull a model: \`ollama pull llama3.2\``,
+        content: `⚠️ **Ollama Connection Error**\n\n${errorMessage}\n\nCheck local Ollama instance.`,
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, assistantMessage]);
@@ -177,20 +234,6 @@ export default function TextGeneratorPage() {
     await navigator.clipboard.writeText(content);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
-  };
-
-  const handleNewConversation = () => {
-    if (messages.length > 0) {
-      const newConv: Conversation = {
-        id: `conv-${Date.now()}`,
-        title: messages[0].content.slice(0, 50) + '...',
-        messages: [...messages],
-        createdAt: new Date(),
-      };
-      setConversations((prev) => [newConv, ...prev]);
-    }
-    setMessages([]);
-    setActiveConversation(null);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -228,7 +271,6 @@ export default function TextGeneratorPage() {
             ) : (
               <>
                 <option value="llama3.2">llama3.2 (Not Available)</option>
-                <option value="llama3">llama3 (Not Available)</option>
               </>
             )}
           </select>
@@ -272,15 +314,13 @@ export default function TextGeneratorPage() {
                     {conversations.map((conv) => (
                       <div
                         key={conv.id}
-                        className="p-3 rounded-lg bg-slate-800/50 hover:bg-slate-800 cursor-pointer transition-colors"
-                        onClick={() => {
-                          setMessages(conv.messages);
-                          setActiveConversation(conv.id);
-                        }}
+                        className={`p-3 rounded-lg cursor-pointer transition-colors ${activeConversation === conv.id ? 'bg-slate-700' : 'bg-slate-800/50 hover:bg-slate-800'
+                          }`}
+                        onClick={() => handleSelectConversation(conv.id)}
                       >
                         <p className="text-sm text-white truncate">{conv.title}</p>
                         <p className="text-xs text-slate-500">
-                          {conv.messages.length} messages
+                          {conv.createdAt.toLocaleDateString()}
                         </p>
                       </div>
                     ))}
@@ -301,9 +341,6 @@ export default function TextGeneratorPage() {
                   <Sparkles className="w-10 h-10 text-white" />
                 </div>
                 <h2 className="text-2xl font-bold text-white mb-2">How can I help you today?</h2>
-                <p className="text-slate-400 mb-8 max-w-md">
-                  Start a conversation with Primus AI. Ask questions, generate content, get help with coding, and more.
-                </p>
                 <div className="flex flex-wrap justify-center gap-2 max-w-xl">
                   {suggestedPrompts.map((prompt) => (
                     <button
@@ -345,7 +382,6 @@ export default function TextGeneratorPage() {
                           <button
                             onClick={() => handleCopy(message.content, message.id)}
                             className="p-1.5 rounded-lg hover:bg-slate-700 text-slate-400 hover:text-white transition-colors"
-                            title="Copy"
                           >
                             {copiedId === message.id ? (
                               <Check className="w-4 h-4 text-teal-400" />
@@ -353,10 +389,7 @@ export default function TextGeneratorPage() {
                               <Copy className="w-4 h-4" />
                             )}
                           </button>
-                          <button
-                            className="p-1.5 rounded-lg hover:bg-slate-700 text-slate-400 hover:text-white transition-colors"
-                            title="Regenerate"
-                          >
+                          <button className="p-1.5 rounded-lg hover:bg-slate-700 text-slate-400 hover:text-white transition-colors">
                             <RefreshCw className="w-4 h-4" />
                           </button>
                         </div>
@@ -406,11 +439,6 @@ export default function TextGeneratorPage() {
               <span className="text-xs text-slate-500">
                 {user?.credits.toLocaleString()} credits available
               </span>
-              {ollamaAvailable && (
-                <span className="text-xs text-green-400">
-                  • Using {selectedModel}
-                </span>
-              )}
             </div>
             <form onSubmit={handleSubmit} className="flex gap-3">
               <div className="flex-1 relative">
@@ -444,4 +472,3 @@ export default function TextGeneratorPage() {
     </div>
   );
 }
-

@@ -182,3 +182,10 @@ All features are now connected to real Ollama models. Test each feature with rea
 
 
 
+
+
+
+
+
+
+

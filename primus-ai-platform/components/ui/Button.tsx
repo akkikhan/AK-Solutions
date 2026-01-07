@@ -11,6 +11,7 @@ interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children'> {
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
   fullWidth?: boolean;
+  type?: 'button' | 'submit' | 'reset';
 }
 
 const variants = {
@@ -37,10 +38,12 @@ export const Button: React.FC<ButtonProps> = ({
   fullWidth = false,
   className = '',
   disabled,
+  type = 'button',
   ...props
 }) => {
   return (
     <motion.button
+      type={type}
       whileHover={{ scale: disabled || isLoading ? 1 : 1.02 }}
       whileTap={{ scale: disabled || isLoading ? 1 : 0.98 }}
       className={`

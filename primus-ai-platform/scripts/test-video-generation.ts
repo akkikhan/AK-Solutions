@@ -1,3 +1,5 @@
+export { };
+
 /**
  * Test script to verify all 3 video models work correctly
  * Tests: ZeroScope v2, ModelScope, AnimateDiff
@@ -20,7 +22,7 @@ async function testVideoGeneration(model: string, prompt: string) {
 
   try {
     const startTime = Date.now();
-    
+
     const response = await fetch(`${BASE_URL}/api/generate/video`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -53,7 +55,7 @@ async function testVideoGeneration(model: string, prompt: string) {
     }
 
     const data = await response.json();
-    
+
     if (data.success && data.video) {
       const videoSize = (data.size || 0) / 1024; // KB
       console.log('✅ Video generated successfully!');
@@ -62,7 +64,7 @@ async function testVideoGeneration(model: string, prompt: string) {
       console.log(`   FPS: ${data.fps}`);
       console.log(`   Resolution: ${data.width}x${data.height}`);
       console.log(`   Video data length: ${data.video.length} chars`);
-      
+
       // Verify it's a valid base64 video
       if (data.video.startsWith('data:video/')) {
         console.log('✅ Valid video data format');
@@ -148,7 +150,7 @@ async function testLocalVideoGeneration(prompt: string) {
       console.log(`   FPS: ${videoData.fps}`);
       console.log(`   Frames: ${videoData.num_frames}`);
       console.log(`   Video data length: ${videoData.video.length} chars`);
-      
+
       if (videoData.video.startsWith('data:video/')) {
         console.log('✅ Valid video data format');
         return { success: true, data: videoData };
@@ -174,7 +176,7 @@ async function runTests() {
     const prompt = samplePrompts[0]; // Use first sample prompt
     const result = await testVideoGeneration(model, prompt);
     results.push(result);
-    
+
     // Wait a bit between tests
     await new Promise(resolve => setTimeout(resolve, 2000));
   }
@@ -187,7 +189,7 @@ async function runTests() {
   console.log(`\n${'='.repeat(60)}`);
   console.log('📊 TEST SUMMARY');
   console.log(`${'='.repeat(60)}`);
-  
+
   results.forEach((result, index) => {
     const status = result.success ? '✅ PASS' : '❌ FAIL';
     const model = result.model || 'unknown';
@@ -204,6 +206,13 @@ async function runTests() {
 
 // Run tests
 runTests().catch(console.error);
+
+
+
+
+
+
+
 
 
 

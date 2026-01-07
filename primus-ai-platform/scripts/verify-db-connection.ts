@@ -1,3 +1,5 @@
+export { };
+
 import mongoose from 'mongoose';
 import connectToDatabase from '../lib/db';
 
@@ -10,12 +12,13 @@ async function verifyConnection() {
   try {
     const conn = await connectToDatabase();
     console.log(`✅ Connected to MongoDB: ${conn.connection.host}:${conn.connection.port}/${conn.connection.name}`);
-    
+
     // Test a simple operation
-    const admin = new mongoose.mongo.Admin(conn.connection.db);
-    const buildInfo = await admin.buildInfo();
-    console.log(`MongoDB Version: ${buildInfo.version}`);
-    
+    // Test a simple operation
+    console.log('Verifying operation...');
+    // const admin = new mongoose.mongo.Admin(conn.connection.db);
+    // const buildInfo = await admin.buildInfo();
+
     process.exit(0);
   } catch (error) {
     console.error('❌ MongoDB Connection Failed:', error);

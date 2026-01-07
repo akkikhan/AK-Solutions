@@ -19,7 +19,7 @@ import {
   Activity,
   BarChart3,
 } from 'lucide-react';
-import { useAuthStore } from '@/lib/store/auth-store';
+import { useSession } from 'next-auth/react';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
@@ -46,10 +46,11 @@ const popularApps = [
 ];
 
 export default function DashboardPage() {
-  const { user } = useAuthStore();
+  const { data: session } = useSession();
+  const user = session?.user as any;
 
   const stats = [
-    { label: 'Available Credits', value: user?.credits.toLocaleString() || '0', icon: Zap, change: '+500', color: 'text-teal-400' },
+    { label: 'Available Credits', value: user?.credits?.toLocaleString() || '0', icon: Zap, change: '+500', color: 'text-teal-400' },
     { label: 'Generations Today', value: '24', icon: Activity, change: '+12%', color: 'text-purple-400' },
     { label: 'Total Generations', value: '1,234', icon: BarChart3, change: '+28%', color: 'text-orange-400' },
     { label: 'Time Saved', value: '48h', icon: Clock, change: 'This month', color: 'text-pink-400' },
@@ -150,12 +151,11 @@ export default function DashboardPage() {
               {recentActivity.map((activity, index) => (
                 <div key={index} className="p-4 hover:bg-slate-800/30 transition-colors">
                   <div className="flex items-start gap-4">
-                    <div className={`p-2 rounded-lg ${
-                      activity.type === 'chat' ? 'bg-teal-600/20 text-teal-400' :
+                    <div className={`p-2 rounded-lg ${activity.type === 'chat' ? 'bg-teal-600/20 text-teal-400' :
                       activity.type === 'image' ? 'bg-purple-600/20 text-purple-400' :
-                      activity.type === 'voice' ? 'bg-pink-600/20 text-pink-400' :
-                      'bg-red-600/20 text-red-400'
-                    }`}>
+                        activity.type === 'voice' ? 'bg-pink-600/20 text-pink-400' :
+                          'bg-red-600/20 text-red-400'
+                      }`}>
                       {activity.type === 'chat' && <MessageSquare className="w-5 h-5" />}
                       {activity.type === 'image' && <Image className="w-5 h-5" />}
                       {activity.type === 'voice' && <Mic className="w-5 h-5" />}
@@ -245,4 +245,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-

@@ -1,0 +1,32 @@
+
+> primus-ai-platform@0.1.0 build
+> next build
+
+ ΓÜá `images.domains` is deprecated in favor of `images.remotePatterns`. Please update next.config.ts to protect your application from malicious users.
+ ΓÜá Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of C:\Users\Akki\package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * C:\Users\Akki\primus-solution\primus-ai-platform\package-lock.json
+
+   Γû▓ Next.js 16.0.10 (Turbopack)
+
+ ΓÜá The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+   Creating an optimized production build ...
+ Γ£ô Compiled successfully in 10.8s
+   Running TypeScript ...
+Failed to compile.
+
+./app/api/files/[fileId]/route.ts:26:31
+Type error: Argument of type 'Buffer<ArrayBufferLike>' is not assignable to parameter of type 'BodyInit | null | undefined'.
+  Type 'Buffer<ArrayBufferLike>' is missing the following properties from type 'URLSearchParams': size, append, delete, get, and 2 more.
+
+  24 |       // Return the actual file
+  25 |       const buffer = await downloadFile(fileId);
+> 26 |       return new NextResponse(buffer, {
+     |                               ^
+  27 |         headers: {
+  28 |           'Content-Type': 'application/octet-stream',
+  29 |           'Content-Disposition': `attachment; filename="${fileId}"`,
+Next.js build worker exited with code: 1 and signal: null

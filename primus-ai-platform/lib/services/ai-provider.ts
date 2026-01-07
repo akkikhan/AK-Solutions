@@ -1,13 +1,13 @@
 // AI Provider Abstraction Layer
 // Provides a unified interface for multiple AI providers with fallback support
 
-import { 
-  checkOllamaAvailable, 
-  generateWithOllama, 
-  chatWithOllama, 
+import {
+  checkOllamaAvailable,
+  generateWithOllama,
+  chatWithOllama,
   listOllamaModels,
   getDefaultModel,
-  OllamaMessage 
+  OllamaMessage
 } from './ollama';
 
 // Provider Types
@@ -19,6 +19,7 @@ export interface TextGenerationOptions {
   topP?: number;
   topK?: number;
   systemPrompt?: string;
+  preferredProvider?: ProviderName;
 }
 
 export interface ImageGenerationOptions {
@@ -27,6 +28,7 @@ export interface ImageGenerationOptions {
   style?: string;
   quality?: 'standard' | 'hd';
   n?: number;
+  preferredProvider?: ProviderName;
 }
 
 export interface VoiceGenerationOptions {
@@ -105,23 +107,23 @@ interface AIProvider {
 class OllamaProvider implements AIProvider {
   name: ProviderName = 'ollama';
   capabilities: ('text' | 'image' | 'voice' | 'video' | 'embedding')[] = ['text', 'embedding'];
-  
+
   isConfigured(): boolean {
     return true; // Always available locally
   }
-  
+
   async isAvailable(): Promise<boolean> {
     return await checkOllamaAvailable();
   }
-  
+
   async getModels(): Promise<string[]> {
     return await listOllamaModels();
   }
-  
+
   async getDefaultModel(): Promise<string> {
     return await getDefaultModel();
   }
-  
+
   async generateText(prompt: string, model?: string, options?: TextGenerationOptions): Promise<string> {
     const modelToUse = model || await this.getDefaultModel();
     return await generateWithOllama(modelToUse, prompt, {
@@ -131,7 +133,7 @@ class OllamaProvider implements AIProvider {
       num_predict: options?.maxTokens,
     });
   }
-  
+
   async chat(messages: ChatMessage[], model?: string, options?: TextGenerationOptions): Promise<string> {
     const modelToUse = model || await this.getDefaultModel();
     const ollamaMessages: OllamaMessage[] = messages.map(m => ({
@@ -152,34 +154,34 @@ class OpenAIProvider implements AIProvider {
   name: ProviderName = 'openai';
   capabilities: ('text' | 'image' | 'voice' | 'video' | 'embedding')[] = ['text', 'image', 'voice', 'embedding'];
   private apiKey: string | undefined;
-  
+
   constructor() {
     this.apiKey = process.env.OPENAI_API_KEY;
   }
-  
+
   isConfigured(): boolean {
     return !!this.apiKey;
   }
-  
+
   async isAvailable(): Promise<boolean> {
     if (!this.apiKey) return false;
     // In production, would check API status
     return true;
   }
-  
+
   async getModels(): Promise<string[]> {
     return ['gpt-4-turbo', 'gpt-4', 'gpt-3.5-turbo', 'dall-e-3', 'tts-1', 'whisper-1'];
   }
-  
+
   async getDefaultModel(): Promise<string> {
     return 'gpt-4-turbo';
   }
-  
+
   async generateText(prompt: string, model?: string, options?: TextGenerationOptions): Promise<string> {
     if (!this.apiKey) {
       throw new Error('OpenAI API key not configured');
     }
-    
+
     // Real implementation would call OpenAI API
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
@@ -194,20 +196,20 @@ class OpenAIProvider implements AIProvider {
         max_tokens: options?.maxTokens || 2048,
       }),
     });
-    
+
     if (!response.ok) {
       throw new Error(`OpenAI API error: ${response.status}`);
     }
-    
+
     const data = await response.json();
     return data.choices[0].message.content;
   }
-  
+
   async chat(messages: ChatMessage[], model?: string, options?: TextGenerationOptions): Promise<string> {
     if (!this.apiKey) {
       throw new Error('OpenAI API key not configured');
     }
-    
+
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
       headers: {
@@ -221,20 +223,20 @@ class OpenAIProvider implements AIProvider {
         max_tokens: options?.maxTokens || 2048,
       }),
     });
-    
+
     if (!response.ok) {
       throw new Error(`OpenAI API error: ${response.status}`);
     }
-    
+
     const data = await response.json();
     return data.choices[0].message.content;
   }
-  
+
   async generateImage(prompt: string, options?: ImageGenerationOptions): Promise<{ url: string; base64?: string }[]> {
     if (!this.apiKey) {
       throw new Error('OpenAI API key not configured');
     }
-    
+
     const response = await fetch('https://api.openai.com/v1/images/generations', {
       method: 'POST',
       headers: {
@@ -249,11 +251,11 @@ class OpenAIProvider implements AIProvider {
         quality: options?.quality || 'standard',
       }),
     });
-    
+
     if (!response.ok) {
       throw new Error(`OpenAI API error: ${response.status}`);
     }
-    
+
     const data = await response.json();
     return data.data.map((img: any) => ({ url: img.url }));
   }
@@ -264,33 +266,33 @@ class AnthropicProvider implements AIProvider {
   name: ProviderName = 'anthropic';
   capabilities: ('text' | 'image' | 'voice' | 'video' | 'embedding')[] = ['text'];
   private apiKey: string | undefined;
-  
+
   constructor() {
     this.apiKey = process.env.ANTHROPIC_API_KEY;
   }
-  
+
   isConfigured(): boolean {
     return !!this.apiKey;
   }
-  
+
   async isAvailable(): Promise<boolean> {
     if (!this.apiKey) return false;
     return true;
   }
-  
+
   async getModels(): Promise<string[]> {
     return ['claude-3-opus', 'claude-3-sonnet', 'claude-3-haiku'];
   }
-  
+
   async getDefaultModel(): Promise<string> {
     return 'claude-3-sonnet';
   }
-  
+
   async generateText(prompt: string, model?: string, options?: TextGenerationOptions): Promise<string> {
     if (!this.apiKey) {
       throw new Error('Anthropic API key not configured');
     }
-    
+
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
@@ -304,24 +306,24 @@ class AnthropicProvider implements AIProvider {
         messages: [{ role: 'user', content: prompt }],
       }),
     });
-    
+
     if (!response.ok) {
       throw new Error(`Anthropic API error: ${response.status}`);
     }
-    
+
     const data = await response.json();
     return data.content[0].text;
   }
-  
+
   async chat(messages: ChatMessage[], model?: string, options?: TextGenerationOptions): Promise<string> {
     if (!this.apiKey) {
       throw new Error('Anthropic API key not configured');
     }
-    
+
     // Filter out system messages for Anthropic format
     const systemPrompt = messages.find(m => m.role === 'system')?.content;
     const chatMessages = messages.filter(m => m.role !== 'system');
-    
+
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
@@ -336,11 +338,11 @@ class AnthropicProvider implements AIProvider {
         messages: chatMessages,
       }),
     });
-    
+
     if (!response.ok) {
       throw new Error(`Anthropic API error: ${response.status}`);
     }
-    
+
     const data = await response.json();
     return data.content[0].text;
   }
@@ -351,33 +353,33 @@ class GoogleAIProvider implements AIProvider {
   name: ProviderName = 'google';
   capabilities: ('text' | 'image' | 'voice' | 'video' | 'embedding')[] = ['text', 'image', 'embedding'];
   private apiKey: string | undefined;
-  
+
   constructor() {
     this.apiKey = process.env.GOOGLE_AI_API_KEY;
   }
-  
+
   isConfigured(): boolean {
     return !!this.apiKey;
   }
-  
+
   async isAvailable(): Promise<boolean> {
     if (!this.apiKey) return false;
     return true;
   }
-  
+
   async getModels(): Promise<string[]> {
     return ['gemini-1.5-pro', 'gemini-1.5-flash', 'gemini-pro-vision'];
   }
-  
+
   async getDefaultModel(): Promise<string> {
     return 'gemini-1.5-pro';
   }
-  
+
   async generateText(prompt: string, model?: string, options?: TextGenerationOptions): Promise<string> {
     if (!this.apiKey) {
       throw new Error('Google AI API key not configured');
     }
-    
+
     const modelId = model || 'gemini-1.5-pro';
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1/models/${modelId}:generateContent?key=${this.apiKey}`,
@@ -393,22 +395,22 @@ class GoogleAIProvider implements AIProvider {
         }),
       }
     );
-    
+
     if (!response.ok) {
       throw new Error(`Google AI API error: ${response.status}`);
     }
-    
+
     const data = await response.json();
     return data.candidates[0].content.parts[0].text;
   }
-  
+
   async chat(messages: ChatMessage[], model?: string, options?: TextGenerationOptions): Promise<string> {
     // Convert to Gemini format
     const contents = messages.map(m => ({
       role: m.role === 'assistant' ? 'model' : 'user',
       parts: [{ text: m.content }],
     }));
-    
+
     return this.generateText(contents.map(c => c.parts[0].text).join('\n'), model, options);
   }
 }
@@ -417,52 +419,52 @@ class GoogleAIProvider implements AIProvider {
 class MockProvider implements AIProvider {
   name: ProviderName = 'mock';
   capabilities: ('text' | 'image' | 'voice' | 'video' | 'embedding')[] = ['text', 'image', 'voice', 'video', 'embedding'];
-  
+
   isConfigured(): boolean {
     return true;
   }
-  
+
   async isAvailable(): Promise<boolean> {
     return true;
   }
-  
+
   async getModels(): Promise<string[]> {
     return ['mock-gpt-4', 'mock-claude', 'mock-gemini', 'mock-dall-e', 'mock-tts'];
   }
-  
+
   async getDefaultModel(): Promise<string> {
     return 'mock-gpt-4';
   }
-  
+
   async generateText(prompt: string, model?: string, options?: TextGenerationOptions): Promise<string> {
     await new Promise(resolve => setTimeout(resolve, 300 + Math.random() * 500));
-    
+
     const responses = [
       `This is a mock AI response for your prompt. In production, this would be generated by ${model || 'a real AI model'}.`,
       `Here's a simulated response to: "${prompt.substring(0, 50)}...". Configure API keys to enable real AI providers.`,
       `Mock response generated. The actual AI would provide a thoughtful answer based on the context provided.`,
     ];
-    
-    return responses[Math.floor(Math.random() * responses.length)] + 
-           `\n\n[Mock Mode - Add API keys to enable real providers]`;
+
+    return responses[Math.floor(Math.random() * responses.length)] +
+      `\n\n[Mock Mode - Add API keys to enable real providers]`;
   }
-  
+
   async chat(messages: ChatMessage[], model?: string, options?: TextGenerationOptions): Promise<string> {
     await new Promise(resolve => setTimeout(resolve, 200 + Math.random() * 300));
-    
+
     const lastMessage = messages[messages.length - 1];
     return `[Mock Chat Response]\n\nResponding to: "${lastMessage.content.substring(0, 50)}..."\n\n` +
-           `This conversation has ${messages.length} messages. ` +
-           `In production, this would be handled by ${model || 'a configured AI provider'}.`;
+      `This conversation has ${messages.length} messages. ` +
+      `In production, this would be handled by ${model || 'a configured AI provider'}.`;
   }
-  
+
   async generateImage(prompt: string, options?: ImageGenerationOptions): Promise<{ url: string; base64?: string }[]> {
     await new Promise(resolve => setTimeout(resolve, 500 + Math.random() * 1000));
-    
+
     const width = options?.width || 1024;
     const height = options?.height || 1024;
     const n = options?.n || 1;
-    
+
     // Return placeholder images
     const images = [];
     for (let i = 0; i < n; i++) {
@@ -472,10 +474,10 @@ class MockProvider implements AIProvider {
     }
     return images;
   }
-  
+
   async generateVoice(text: string, options?: VoiceGenerationOptions): Promise<{ url: string; base64?: string }> {
     await new Promise(resolve => setTimeout(resolve, 300 + Math.random() * 500));
-    
+
     // Return a placeholder audio URL
     return {
       url: '/audio/mock-speech.mp3', // Would be a real audio file in production
@@ -488,7 +490,7 @@ export class AIProviderRouter {
   private providers: AIProvider[] = [];
   private statusCache: Map<ProviderName, ProviderStatus> = new Map();
   private statusCacheTTL = 60000; // 1 minute cache
-  
+
   constructor() {
     // Initialize providers in order of preference
     this.providers = [
@@ -499,24 +501,24 @@ export class AIProviderRouter {
       new MockProvider(),       // Fallback mock
     ];
   }
-  
+
   // Get status of all providers
   async getProviderStatuses(): Promise<ProviderStatus[]> {
     const statuses: ProviderStatus[] = [];
-    
+
     for (const provider of this.providers) {
       const cached = this.statusCache.get(provider.name);
       if (cached && (Date.now() - cached.lastChecked.getTime()) < this.statusCacheTTL) {
         statuses.push(cached);
         continue;
       }
-      
+
       try {
         const isConfigured = provider.isConfigured();
         const available = isConfigured ? await provider.isAvailable() : false;
         const models = available ? await provider.getModels() : [];
         const defaultModel = available ? await provider.getDefaultModel() : null;
-        
+
         const status: ProviderStatus = {
           name: provider.name,
           available,
@@ -526,7 +528,7 @@ export class AIProviderRouter {
           lastChecked: new Date(),
           isConfigured,
         };
-        
+
         this.statusCache.set(provider.name, status);
         statuses.push(status);
       } catch (error) {
@@ -540,15 +542,15 @@ export class AIProviderRouter {
           error: error instanceof Error ? error.message : 'Unknown error',
           isConfigured: provider.isConfigured(),
         };
-        
+
         this.statusCache.set(provider.name, status);
         statuses.push(status);
       }
     }
-    
+
     return statuses;
   }
-  
+
   // Get first available provider
   async getAvailableProvider(capability?: 'text' | 'image' | 'voice'): Promise<AIProvider | null> {
     for (const provider of this.providers) {
@@ -559,14 +561,14 @@ export class AIProviderRouter {
     }
     return null;
   }
-  
+
   // Generate text with automatic fallback
   async generateText(
-    prompt: string, 
+    prompt: string,
     options?: TextGenerationOptions & { preferredProvider?: ProviderName }
   ): Promise<GenerationResult> {
     const startTime = Date.now();
-    
+
     // If preferred provider specified, try it first
     if (options?.preferredProvider) {
       const preferred = this.providers.find(p => p.name === options.preferredProvider);
@@ -587,12 +589,12 @@ export class AIProviderRouter {
         }
       }
     }
-    
+
     // Try each provider in order
     for (const provider of this.providers) {
       if (!provider.capabilities.includes('text')) continue;
       if (!provider.isConfigured()) continue;
-      
+
       if (await provider.isAvailable()) {
         try {
           const model = await provider.getDefaultModel();
@@ -611,7 +613,7 @@ export class AIProviderRouter {
         }
       }
     }
-    
+
     return {
       success: false,
       content: '',
@@ -621,18 +623,18 @@ export class AIProviderRouter {
       error: 'All AI providers unavailable',
     };
   }
-  
+
   // Chat with automatic fallback
   async chat(
     messages: ChatMessage[],
     options?: TextGenerationOptions & { preferredProvider?: ProviderName }
   ): Promise<GenerationResult> {
     const startTime = Date.now();
-    
+
     for (const provider of this.providers) {
       if (!provider.capabilities.includes('text')) continue;
       if (!provider.isConfigured()) continue;
-      
+
       if (await provider.isAvailable()) {
         try {
           const model = await provider.getDefaultModel();
@@ -651,7 +653,7 @@ export class AIProviderRouter {
         }
       }
     }
-    
+
     return {
       success: false,
       content: '',
@@ -661,19 +663,19 @@ export class AIProviderRouter {
       error: 'All AI providers unavailable for chat',
     };
   }
-  
+
   // Generate image with automatic fallback
   async generateImage(
     prompt: string,
     options?: ImageGenerationOptions & { preferredProvider?: ProviderName }
   ): Promise<ImageGenerationResult> {
     const startTime = Date.now();
-    
+
     for (const provider of this.providers) {
       if (!provider.capabilities.includes('image')) continue;
       if (!provider.generateImage) continue;
       if (!provider.isConfigured()) continue;
-      
+
       if (await provider.isAvailable()) {
         try {
           const model = await provider.getDefaultModel();
@@ -692,7 +694,7 @@ export class AIProviderRouter {
         }
       }
     }
-    
+
     // Fallback to mock
     const mockProvider = this.providers.find(p => p.name === 'mock') as MockProvider;
     const images = await mockProvider.generateImage!(prompt, options);
